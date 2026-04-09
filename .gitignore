@@ -1,10 +1,36 @@
-node_modules
-.gemini
-.agents
-.claude
+# Dependency directories
+node_modules/
+subscribo-tn/frontend/node_modules/
+subscribo-tn/backend/node_modules/
+
+# Databases
 *.db
 *.sqlite
+*.sqlite3
+
+# Environment variables
 .env
-dist
-build
+.env.local
+
+# IDE and System files
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+subscribo-tn/frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Agent and internal files
+.agents/
+.claude/
+.gemini/
+claude-skills-main/

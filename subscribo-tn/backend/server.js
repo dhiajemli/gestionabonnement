@@ -53,15 +53,7 @@ app.post('/api/login', (req, res) => {
 
 // --- Members API ---
 app.get('/api/members', (req, res) => {
-  const members = db.prepare(`
-    SELECT m.*, s.status as sub_status, p.name as plan_name, s.end_date
-    FROM members m
-    LEFT JOIN (
-      SELECT * FROM subscriptions WHERE id IN (SELECT MAX(id) FROM subscriptions GROUP BY member_id)
-    ) s ON m.id = s.member_id 
-    LEFT JOIN plans p ON s.plan_id = p.id
-    ORDER BY m.id DESC
-  `).all();
+  const members = db.prepare('SELECT * FROM members ORDER BY id DESC').all();
   res.json(members);
 });
 
@@ -269,75 +261,76 @@ app.post('/api/admin/payments/validate', (req, res) => {
 
 // --- Dashboard Stats API ---
 app.get('/api/stats', (req, res) => {
+  const { period } = req.query; // today, week, month, year
+  
+  let dateFilter = "date('now', 'start of month')";
+  if (period === 'today') dateFilter = "date('now')";
+  else if (period === 'week') dateFilter = "date('now', '-7 days')";
+  else if (period === 'year') dateFilter = "date('now', 'start of year')";
+
   try {
-    const filter = req.query.filter || 'month'; // today, week, month, year
-
-    let dateFilter = "date('now', 'start of month')";
-    if (filter === 'today') dateFilter = "date('now')";
-    if (filter === 'week') dateFilter = "date('now', 'weekday 0', '-7 days')";
-    if (filter === 'year') dateFilter = "date('now', 'start of year')";
-
-    // Basic Metrics
+    // 1. Basic Metrics
     const totalMembers = db.prepare("SELECT COUNT(*) as count FROM members").get().count;
     const activeSubs = db.prepare("SELECT COUNT(*) as count FROM subscriptions WHERE status='active'").get().count;
-    const expiredSubs = db.prepare("SELECT COUNT(*) as count FROM subscriptions WHERE status='expired' OR end_date < date('now')").get().count;
+    const expiredSubs = db.prepare("SELECT COUNT(*) as count FROM subscriptions WHERE status='expired' OR (end_date < date('now') AND status != 'expired')").get().count;
     
-    // Revenue
-    const totalRevenue = db.prepare("SELECT SUM(amount) as total FROM payments WHERE status IN ('confirmed', 'completed')").get().total || 0;
-    const currentRevenue = db.prepare(`SELECT SUM(amount) as total FROM payments WHERE payment_date >= ${dateFilter} AND status IN ('confirmed', 'completed')`).get().total || 0;
+    // 2. Revenue Calculations
+    const totalRevenue = db.prepare("SELECT SUM(amount) as total FROM payments WHERE status='completed'").get().total || 0;
+    const periodRevenue = db.prepare(`SELECT SUM(amount) as total FROM payments WHERE payment_date >= ${dateFilter} AND status='completed'`).get().total || 0;
     
-    // New Members
-    const newMembersThisMonth = db.prepare("SELECT COUNT(*) as count FROM members WHERE join_date >= date('now', 'start of month')").get().count;
-    const newMembersThisWeek = db.prepare("SELECT COUNT(*) as count FROM members WHERE join_date >= date('now', 'weekday 0', '-7 days')").get().count;
+    // Revenue Delta (compared to previous same-length period)
+    let prevDateFilter = "date('now', 'start of month', '-1 month')";
+    let prevEndFilter = "date('now', 'start of month')";
+    if (period === 'today') {
+      prevDateFilter = "date('now', '-1 day')";
+      prevEndFilter = "date('now')";
+    } else if (period === 'week') {
+      prevDateFilter = "date('now', '-14 days')";
+      prevEndFilter = "date('now', '-7 days')";
+    } else if (period === 'year') {
+      prevDateFilter = "date('now', '-1 year', 'start of year')";
+      prevEndFilter = "date('now', 'start of year')";
+    }
+    
+    const prevRevenue = db.prepare(`SELECT SUM(amount) as total FROM payments WHERE payment_date >= ${prevDateFilter} AND payment_date < ${prevEndFilter} AND status='completed'`).get().total || 0;
+    const revenueDelta = prevRevenue > 0 ? (((periodRevenue - prevRevenue) / prevRevenue) * 100).toFixed(1) : 0;
 
-    // Upcoming Expirations
-    const upcomingExpirations = db.prepare("SELECT COUNT(*) as count FROM subscriptions WHERE end_date >= date('now') AND end_date <= date('now', '+7 days') AND status = 'active'").get().count;
+    // 3. New Members
+    const newMembers = db.prepare(`SELECT COUNT(*) as count FROM members WHERE join_date >= ${dateFilter}`).get().count;
 
-    // Chart 1: Revenue Over Time (Last 12 Months)
-    const revenueHistory = db.prepare(`
-      WITH RECURSIVE months(m) AS (
-        SELECT 0
-        UNION ALL
-        SELECT m + 1 FROM months WHERE m < 11
-      )
-      SELECT 
-        strftime('%Y-%m', date('now', 'start of month', '-' || m || ' months')) as month,
-        (SELECT COALESCE(SUM(amount), 0) FROM payments WHERE strftime('%Y-%m', payment_date) = strftime('%Y-%m', date('now', 'start of month', '-' || m || ' months')) AND status IN ('confirmed', 'completed')) as total
-      FROM months
-      ORDER BY month ASC
+    // 4. Upcoming Expirations (Next 7 days)
+    const upcomingExpirations = db.prepare("SELECT COUNT(*) as count FROM subscriptions WHERE end_date >= date('now') AND end_date <= date('now', '+7 days') AND status='active'").get().count;
+
+    // 5. Chart: Revenue Over Time (Last 6 months)
+    const revenueChart = db.prepare(`
+      SELECT strftime('%Y-%m', payment_date) as label, SUM(amount) as value
+      FROM payments
+      WHERE status='completed' AND payment_date >= date('now', '-6 months')
+      GROUP BY label ORDER BY label ASC
     `).all();
 
-    // Chart 2: New Members Growth (Last 6 Months)
-    const memberGrowth = db.prepare(`
-      WITH RECURSIVE months(m) AS (
-        SELECT 0
-        UNION ALL
-        SELECT m + 1 FROM months WHERE m < 5
-      )
-      SELECT 
-        strftime('%Y-%m', date('now', 'start of month', '-' || m || ' months')) as month,
-        (SELECT COUNT(*) FROM members WHERE strftime('%Y-%m', join_date) = strftime('%Y-%m', date('now', 'start of month', '-' || m || ' months'))) as count
-      FROM months
-      ORDER BY month ASC
+    // 6. Chart: Member Growth (Last 6 months)
+    const growthChart = db.prepare(`
+      SELECT strftime('%Y-%m', join_date) as label, COUNT(*) as value
+      FROM members
+      WHERE join_date >= date('now', '-6 months')
+      GROUP BY label ORDER BY label ASC
     `).all();
 
-    // Chart 3: Subscription Distribution
-    const subDistribution = [
-      { label: 'Actifs', value: activeSubs, color: '#10b981' },
-      { label: 'Expirés', value: expiredSubs, color: '#ef4444' },
-      { label: 'Bientôt', value: upcomingExpirations, color: '#fbbf24' }
+    // 7. Chart: Subscription Distribution
+    const distribution = [
+      { label: 'Actifs', value: activeSubs },
+      { label: 'Expirés', value: expiredSubs },
+      { label: 'En attente', value: db.prepare("SELECT COUNT(*) as count FROM payments WHERE status='pending'").get().count }
     ];
 
-    // Recent Activity (Combined)
-    const recentActivity = db.prepare(`
-      SELECT 'member' as type, first_name || ' ' || last_name as title, join_date as date, 'Nouvel inscrit' as subtitle
-      FROM members
-      UNION ALL
-      SELECT 'payment' as type, amount || ' TND' as title, payment_date as date, method as subtitle
-      FROM payments
-      WHERE status IN ('confirmed', 'completed')
-      ORDER BY date DESC
-      LIMIT 8
+    // 8. Recent Activity (Latest 5 members with their sub info)
+    const recentMembers = db.prepare(`
+      SELECT m.first_name, m.last_name, m.phone, s.status as sub_status, pl.name as plan_name, s.end_date, pl.color
+      FROM members m
+      LEFT JOIN subscriptions s ON m.id = s.member_id
+      LEFT JOIN plans pl ON s.plan_id = pl.id
+      ORDER BY m.join_date DESC LIMIT 5
     `).all();
 
     res.json({
@@ -346,17 +339,17 @@ app.get('/api/stats', (req, res) => {
         activeSubs,
         expiredSubs,
         totalRevenue,
-        currentRevenue,
-        newMembersThisMonth,
-        newMembersThisWeek,
+        periodRevenue,
+        revenueDelta,
+        newMembers,
         upcomingExpirations
       },
       charts: {
-        revenueHistory,
-        memberGrowth,
-        subDistribution
+        revenue: revenueChart,
+        growth: growthChart,
+        distribution: distribution
       },
-      recentActivity
+      recentMembers
     });
   } catch (err) {
     console.error(err);

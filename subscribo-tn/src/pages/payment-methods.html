@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mode de paiement - Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <main class="main-content" style="margin-left:0; max-width: 800px; margin: 40px auto; padding: 20px;">
+    <div style="text-align:center; margin-bottom:40px;">
+      <h1 style="font-size:32px; font-weight:800; margin-bottom:8px;">Mode de paiement</h1>
+      <p style="color:var(--clr-muted);">Choisissez votre méthode préférée pour régler votre abonnement.</p>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <!-- Bank Transfer -->
+      <div class="card" style="padding:24px; cursor:pointer; display:flex; align-items:center; gap:20px; transition:all 0.2s;" onclick="selectMethod('Bank')">
+        <div style="width:60px; height:60px; background:rgba(59,130,246,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px;">🏦</div>
+        <div style="flex:1;">
+          <h3 style="font-weight:700; margin-bottom:4px;">Virement Bancaire</h3>
+          <p style="font-size:13px; color:var(--clr-muted);">Idéal pour les paiements d'entreprise. Validation sous 24h.</p>
+        </div>
+        <div style="color:var(--clr-muted);">→</div>
+      </div>
+
+      <!-- D17 -->
+      <div class="card" style="padding:24px; cursor:pointer; display:flex; align-items:center; gap:20px; transition:all 0.2s;" onclick="selectMethod('D17')">
+        <div style="width:60px; height:60px; background:rgba(239,68,68,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px;">💳</div>
+        <div style="flex:1;">
+          <h3 style="font-weight:700; margin-bottom:4px;">D17 (La Poste)</h3>
+          <p style="font-size:13px; color:var(--clr-muted);">Simple et rapide via l'application D17.</p>
+        </div>
+        <div style="color:var(--clr-muted);">→</div>
+      </div>
+
+      <!-- Flouci -->
+      <div class="card" style="padding:24px; cursor:pointer; display:flex; align-items:center; gap:20px; transition:all 0.2s;" onclick="selectMethod('Flouci')">
+        <div style="width:60px; height:60px; background:rgba(16,185,129,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px;">📱</div>
+        <div style="flex:1;">
+          <h3 style="font-weight:700; margin-bottom:4px;">Flouci</h3>
+          <p style="font-size:13px; color:var(--clr-muted);">Paiement instantané via votre compte Flouci.</p>
+        </div>
+        <div style="color:var(--clr-muted);">→</div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px; text-align:center;">
+      <a href="select-plan.html" style="color:var(--clr-muted); text-decoration:none; font-size:14px;">← Retour aux plans</a>
+    </div>
+  </main>
+
+  <script src="../auth.js"></script>
+  <script>
+    function selectMethod(method) {
+      sessionStorage.setItem('selected_method', method);
+      window.location.href = 'payment-instructions.html';
+    }
+  </script>
+</body>
+</html>

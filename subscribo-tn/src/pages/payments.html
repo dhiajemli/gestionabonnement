@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes Paiements - Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">S</div>
+      <span>Subscribo TN</span>
+    </div>
+    <div class="sidebar-menu">
+      <a href="dashboard.html" class="menu-item"><span class="icon">📊</span> Tableau de bord</a>
+      <a href="members.html" class="menu-item"><span class="icon">👥</span> Membres</a>
+      <a href="subscriptions.html" class="menu-item"><span class="icon">💳</span> Abonnements</a>
+      <a href="planning.html" class="menu-item"><span class="icon">📅</span> Planning</a>
+      <a href="payments.html" class="menu-item active"><span class="icon">💰</span> Paiements</a>
+      <a href="notifications.html" class="menu-item"><span class="icon">🔔</span> Notifications</a>
+      <a href="reports.html" class="menu-item"><span class="icon">📈</span> Rapports</a>
+      <a href="settings.html" class="menu-item"><span class="icon">⚙️</span> Paramètres</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>Historique des paiements</h1>
+        <p>Gérez vos factures et votre abonnement Subscribo.</p>
+      </div>
+      <a href="select-plan.html" class="btn btn-primary">💎 Améliorer mon offre</a>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="padding-left:24px;">Date / Réf</th>
+            <th>Abonnement</th>
+            <th>Montant</th>
+            <th>Méthode</th>
+            <th style="padding-right:24px;">Statut</th>
+          </tr>
+        </thead>
+        <tbody id="payments-tbody">
+          <!-- Payments will be injected here -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('http://localhost:3000/api/payments');
+        const payments = await res.json();
+        const tbody = document.getElementById('payments-tbody');
+        
+        const statusMap = {
+          'confirmed': ['status-active', '✅ Confirmé'],
+          'completed': ['status-active', '✅ Complété'],
+          'pending': ['status-expiring', '⏳ En attente'],
+          'rejected': ['status-expired', '❌ Rejeté']
+        };
+
+        if (payments.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="padding:40px; text-align:center; color:var(--clr-muted);">Aucun paiement trouvé.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = payments.map(p => {
+          const [cls, label] = statusMap[p.status] || ['status-faint', p.status];
+          return `
+            <tr>
+              <td style="padding-left:24px;">
+                <div style="font-weight:600;">${new Date(p.payment_date).toLocaleDateString('fr-FR')}</div>
+                <div style="font-size:11px; color:var(--clr-muted);">${p.reference_code || 'REF-EXT'}</div>
+              </td>
+              <td style="font-weight:600;">${p.plan_name || 'Abonnement Standard'}</td>
+              <td style="font-weight:800;">${p.amount} TND</td>
+              <td><span class="tag tag-purple">${p.method}</span></td>
+              <td style="padding-right:24px;">
+                <span class="status-pill ${cls}">${label}</span>
+                ${p.rejection_reason ? `<div style="font-size:10px; color:var(--clr-red); margin-top:4px;">${p.rejection_reason}</div>` : ''}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Failed to fetch payments:', err);
+      }
+    });
+  </script>
+</body>
+</html>

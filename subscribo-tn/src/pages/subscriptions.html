@@ -158,22 +158,18 @@
     <h2 style="font-size:20px;font-weight:800;margin-bottom:24px;">Nouvel abonnement</h2>
     <form onsubmit="submitSub(event)">
       <div style="margin-bottom:16px;">
-        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Membre</label>
-        <select id="sub-member-id" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" required>
-          <option value="">Chargement des membres...</option>
-        </select>
+        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Rechercher un membre</label>
+        <input type="text" placeholder="Nom ou téléphone..." style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" required />
       </div>
       <div style="margin-bottom:24px;">
         <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Formule</label>
-        <select id="sub-plan-id" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;cursor:pointer;" required>
-          <option value="">Chargement des plans...</option>
+        <select style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;cursor:pointer;">
+          <option>Mensuel Pro (80 TND)</option>
+          <option>Pack 10 séances (120 TND)</option>
+          <option>Trimestriel (220 TND)</option>
+          <option>Annuel (800 TND)</option>
         </select>
       </div>
-      <div style="margin-bottom:24px;">
-        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Date de début</label>
-        <input type="date" id="sub-start-date" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" required />
-      </div>
-      <div id="sub-error" style="color:var(--clr-red);font-size:13px;margin-bottom:16px;display:none;"></div>
       <div style="display:flex;gap:12px;">
         <button type="button" onclick="closeModal()" class="btn btn-ghost" style="flex:1;justify-content:center;">Annuler</button>
         <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;" id="submit-btn-sub">✅ Créer</button>

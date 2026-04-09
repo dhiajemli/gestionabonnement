@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructions de paiement - Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <main class="main-content" style="margin-left:0; max-width: 800px; margin: 40px auto; padding: 20px;">
+    <div id="step-instructions">
+      <div style="text-align:center; margin-bottom:40px;">
+        <h1 id="method-title" style="font-size:32px; font-weight:800; margin-bottom:8px;">Instructions</h1>
+        <p style="color:var(--clr-muted);">Veuillez suivre les étapes ci-dessous pour finaliser votre paiement.</p>
+      </div>
+
+      <div class="card" style="padding:32px; margin-bottom:24px;">
+        <div id="instruction-content">
+          <!-- Dynamically filled -->
+        </div>
+
+        <div style="background:var(--clr-surface-2); border:1px dashed var(--clr-border); border-radius:12px; padding:24px; text-align:center; margin-top:32px;">
+          <input type="file" id="proof-upload" accept="image/*" style="display:none;" onchange="handleFileSelect(event)">
+          <div id="upload-label" style="cursor:pointer;" onclick="document.getElementById('proof-upload').click()">
+            <div style="font-size:32px; margin-bottom:12px;">📸</div>
+            <p style="font-weight:700; margin-bottom:4px;">Télécharger la preuve de paiement</p>
+            <p style="font-size:12px; color:var(--clr-muted);">Capture d'écran du transfert, reçu, etc.</p>
+          </div>
+          <div id="file-preview" style="display:none; margin-top:16px;">
+            <p id="file-name" style="font-size:13px; font-weight:600; color:var(--clr-primary);"></p>
+            <button class="btn btn-ghost btn-sm" onclick="clearFile()" style="margin-top:8px;">Supprimer</button>
+          </div>
+        </div>
+
+        <button id="submit-btn" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:32px;" onclick="submitPayment()" disabled>
+          Envoyer pour validation
+        </button>
+      </div>
+    </div>
+
+    <div id="step-success" style="display:none; text-align:center; margin-top:60px;">
+      <div style="font-size:64px; margin-bottom:24px;">⏳</div>
+      <h2 style="font-size:24px; font-weight:800; margin-bottom:12px;">Paiement reçu !</h2>
+      <p style="color:var(--clr-muted); line-height:1.6; margin-bottom:32px;">
+        Votre demande a été envoyée avec succès.<br>
+        Un administrateur va vérifier votre preuve sous peu.<br>
+        <strong>Référence : <span id="ref-code">---</span></strong>
+      </p>
+      <a href="dashboard.html" class="btn btn-primary" style="display:inline-flex;">Retour au tableau de bord</a>
+    </div>
+
+    <div style="text-align:center; margin-top:24px;">
+      <a href="payment-methods.html" style="color:var(--clr-muted); text-decoration:none; font-size:14px;">← Changer de méthode</a>
+    </div>
+  </main>
+
+  <script src="../auth.js"></script>
+  <script>
+    let proofBase64 = null;
+    const plan = JSON.parse(sessionStorage.getItem('selected_plan') || '{}');
+    const method = sessionStorage.getItem('selected_method');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!plan.id || !method) {
+        window.location.href = 'select-plan.html';
+        return;
+      }
+
+      const title = document.getElementById('method-title');
+      const content = document.getElementById('instruction-content');
+
+      if (method === 'Bank') {
+        title.textContent = 'Virement Bancaire';
+        content.innerHTML = `
+          <p style="font-weight:500; margin-bottom:16px;">Veuillez effectuer un virement de <strong style="color:var(--clr-primary); font-size:18px;">${plan.price} TND</strong> aux coordonnées suivantes :</p>
+          <div style="background:var(--clr-surface-2); padding:20px; border-radius:12px; font-family:monospace; font-size:14px;">
+            <div style="margin-bottom:10px;">BANQUE : BIAT</div>
+            <div style="margin-bottom:10px;">RIB : 08 045 0001234567890 45</div>
+            <div>BÉNÉFICIAIRE : SUBSCRIBO TN SARL</div>
+          </div>
+          <p style="margin-top:20px; font-size:13px; color:var(--clr-muted);">⚠️ Mentionnez votre nom ou email dans le libellé du virement.</p>
+        `;
+      } else if (method === 'D17') {
+        title.textContent = 'D17 (La Poste)';
+        content.innerHTML = `
+          <p style="font-weight:500; margin-bottom:16px;">Effectuez un transfert de <strong style="color:var(--clr-primary); font-size:18px;">${plan.price} TND</strong> via D17 :</p>
+          <div style="background:var(--clr-surface-2); padding:20px; border-radius:12px; text-align:center;">
+            <p style="font-size:24px; font-weight:800; color:var(--clr-primary); letter-spacing:2px;">98 123 456</p>
+            <p style="font-size:12px; color:var(--clr-muted); margin-top:8px;">Nom : MEJRI Ahmed (Admin)</p>
+          </div>
+          <p style="margin-top:20px; font-size:13px; color:var(--clr-muted);">Une fois le transfert terminé, prenez une capture d'écran du reçu.</p>
+        `;
+      } else if (method === 'Flouci') {
+        title.textContent = 'Flouci';
+        content.innerHTML = `
+          <p style="font-weight:500; margin-bottom:16px;">Accédez à votre application Flouci et envoyez <strong style="color:var(--clr-primary); font-size:18px;">${plan.price} TND</strong> à :</p>
+          <div style="background:var(--clr-surface-2); padding:20px; border-radius:12px; text-align:center;">
+             <p style="font-size:24px; font-weight:800; color:var(--clr-primary);">@subscribotn</p>
+             <p style="font-size:12px; color:var(--clr-muted); margin-top:8px;">Paiement Marchand</p>
+          </div>
+          <p style="margin-top:20px; font-size:13px; color:var(--clr-muted);">N'oubliez pas d'enregistrer la confirmation de paiement.</p>
+        `;
+      }
+    });
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        proofBase64 = event.target.result;
+        document.getElementById('upload-label').style.display = 'none';
+        document.getElementById('file-preview').style.display = 'block';
+        document.getElementById('file-name').textContent = file.name;
+        document.getElementById('submit-btn').disabled = false;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearFile() {
+      proofBase64 = null;
+      document.getElementById('proof-upload').value = '';
+      document.getElementById('upload-label').style.display = 'block';
+      document.getElementById('file-preview').style.display = 'none';
+      document.getElementById('submit-btn').disabled = true;
+    }
+
+    async function submitPayment() {
+      const user = JSON.parse(localStorage.getItem('owner') || '{}');
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.textContent = 'Envoi en cours...';
+      submitBtn.disabled = true;
+
+      const payload = {
+        member_id: user.id || 1, // Fallback to 1 for test if user not logged in
+        plan_id: plan.id,
+        amount: plan.price,
+        method: method,
+        proof_file: proofBase64
+      };
+
+      try {
+        const res = await fetch('http://localhost:3000/api/payments/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('step-instructions').style.display = 'none';
+          document.getElementById('step-success').style.display = 'block';
+          document.getElementById('ref-code').textContent = data.reference_code;
+          sessionStorage.clear();
+        } else {
+          alert('Erreur lors de l\'envoi. Veuillez réessayer.');
+          submitBtn.textContent = 'Envoyer pour validation';
+          submitBtn.disabled = false;
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Serveur injoignable.');
+      }
+    }
+  </script>
+</body>
+</html>

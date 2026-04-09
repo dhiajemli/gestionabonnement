@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validation Paiements - Admin Subscribo</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">S</div>
+      <span>Admin Board</span>
+    </div>
+    <div class="sidebar-menu">
+      <a href="dashboard.html" class="menu-item"><span class="icon">📊</span> Dashboard</a>
+      <a href="admin-payments.html" class="menu-item active"><span class="icon">💸</span> Validation Paiements</a>
+      <a href="settings.html" class="menu-item"><span class="icon">⚙️</span> Paramètres</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>Validation des paiements</h1>
+        <p>Vérifiez les preuves de paiement et activez les abonnements.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="padding-left:24px;">Réf / Date</th>
+            <th>Membre</th>
+            <th>Plan / Montant</th>
+            <th>Méthode</th>
+            <th>Preuve</th>
+            <th style="padding-right:24px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="admin-payments-tbody">
+          <!-- Pending payments will be injected here -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- PROOF PREVIEW MODAL -->
+  <div id="proof-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:2000; align-items:center; justify-content:center; padding:40px;">
+    <div style="max-width:90%; max-height:90%; position:relative;">
+      <button onclick="closeProof()" style="position:absolute; top:-40px; right:0; background:none; border:none; color:white; font-size:24px; cursor:pointer;">✕</button>
+      <img id="modal-img" src="" style="max-width:100%; max-height:80vh; border-radius:12px; box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+    </div>
+  </div>
+
+  <script src="../auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', fetchPendingPayments);
+
+    async function fetchPendingPayments() {
+      try {
+        const res = await fetch('http://localhost:3000/api/admin/payments/pending');
+        const payments = await res.json();
+        const tbody = document.getElementById('admin-payments-tbody');
+        
+        if (payments.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="padding:40px; text-align:center; color:var(--clr-muted);">Aucun paiement en attente.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = payments.map(p => `
+          <tr>
+            <td style="padding-left:24px;">
+              <div style="font-weight:700; font-size:13px;">${p.reference_code}</div>
+              <div style="font-size:11px; color:var(--clr-muted);">${new Date(p.payment_date).toLocaleDateString('fr-FR')}</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">${p.first_name} ${p.last_name}</div>
+            </td>
+            <td>
+              <div style="font-weight:700; color:var(--clr-primary);">${p.amount} TND</div>
+              <div style="font-size:11px; color:var(--clr-muted);">${p.plan_name}</div>
+            </td>
+            <td>
+              <span class="tag ${p.method === 'Bank' ? 'tag-blue' : p.method === 'D17' ? 'tag-orange' : 'tag-green'}">${p.method}</span>
+            </td>
+            <td>
+              <button class="btn btn-ghost btn-sm" onclick="viewProof('${p.proof_file}')">👁️ Voir</button>
+            </td>
+            <td style="padding-right:24px;">
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-accent btn-sm" style="background:#10b981;" onclick="validatePayment(${p.id}, 'confirmed')">Valider</button>
+                <button class="btn btn-ghost btn-sm" style="color:var(--clr-red);" onclick="promptReject(${p.id})">Rejeter</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function viewProof(base64) {
+      document.getElementById('modal-img').src = base64;
+      document.getElementById('proof-modal').style.display = 'flex';
+    }
+
+    function closeProof() {
+      document.getElementById('proof-modal').style.display = 'none';
+      document.getElementById('modal-img').src = '';
+    }
+
+    async function validatePayment(id, status, reason = null) {
+      if (!confirm(`Confirmer la ${status === 'confirmed' ? 'validation' : 'rejet'} de ce paiement ?`)) return;
+
+      try {
+        const res = await fetch('http://localhost:3000/api/admin/payments/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ payment_id: id, status, rejection_reason: reason })
+        });
+
+        if (res.ok) {
+          fetchPendingPayments();
+        } else {
+          alert('Une erreur est survenue.');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function promptReject(id) {
+      const reason = prompt('Raison du rejet (optionnel) :');
+      if (reason !== null) {
+        validatePayment(id, 'rejected', reason);
+      }
+    }
+  </script>
+</body>
+</html>

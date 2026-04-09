@@ -84,24 +84,24 @@
     <!-- STAT CARDS -->
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="label">👥 Membres actifs</div>
-        <div class="value gradient-text">247</div>
-        <div class="delta delta-up">▲ +12 ce mois</div>
+        <div class="label">👥 Membres totaux</div>
+        <div class="value gradient-text" id="total-members">-</div>
+        <div class="delta delta-up" id="new-members-delta">▲ +0 ce mois</div>
       </div>
       <div class="stat-card">
-        <div class="label">💰 Revenus du mois (TND)</div>
-        <div class="value">14 820</div>
-        <div class="delta delta-up">▲ +8.4% vs mars</div>
+        <div class="label">💰 Revenus période (TND)</div>
+        <div class="value" id="period-revenue">-</div>
+        <div class="delta" id="revenue-delta">▲ +0% vs préc.</div>
       </div>
       <div class="stat-card">
         <div class="label">⚠️ Expirent cette semaine</div>
-        <div class="value" style="color:var(--clr-gold);">18</div>
+        <div class="value" style="color:var(--clr-gold);" id="expiring-week">-</div>
         <div class="delta" style="color:var(--clr-gold);">Action requise</div>
       </div>
       <div class="stat-card">
-        <div class="label">🔄 Taux de renouvellement</div>
-        <div class="value" style="color:var(--clr-accent);">82%</div>
-        <div class="delta delta-up">▲ +5% vs mars</div>
+        <div class="label">🔄 Abonnements Actifs</div>
+        <div class="value" style="color:var(--clr-accent);" id="active-subs">-</div>
+        <div class="delta" id="active-subs-total">sur - membres</div>
       </div>
     </div>
 
@@ -112,214 +112,92 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
           <div>
-            <h3 style="font-size:16px;font-weight:700;margin-bottom:2px;">Revenus mensuels (TND)</h3>
-            <p style="font-size:13px;color:var(--clr-muted);">Derniers 6 mois</p>
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:2px;">📈 Performance & Revenus</h3>
+            <p style="font-size:13px;color:var(--clr-muted);">Évolution mensuelle (TND)</p>
           </div>
-          <div class="tab-group">
-            <button class="tab-btn active" onclick="switchTab(this,'6m')">6M</button>
-            <button class="tab-btn" onclick="switchTab(this,'12m')">12M</button>
+          <div class="tab-group" id="period-filters">
+            <button class="tab-btn" data-period="today">Jour</button>
+            <button class="tab-btn" data-period="week">Sem.</button>
+            <button class="tab-btn active" data-period="month">Mois</button>
+            <button class="tab-btn" data-period="year">An</button>
           </div>
         </div>
-        <!-- Chart -->
-        <div style="display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:16px;" id="revenue-chart">
-          <div class="chart-bar-col" style="flex:1;">
-            <div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;">10 200</div>
-            <div class="chart-bar-fill" style="height:68%;border-radius:6px 6px 0 0;"></div>
-            <div class="chart-bar-label" style="margin-top:6px;">Nov</div>
-          </div>
-          <div class="chart-bar-col" style="flex:1;">
-            <div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;">11 450</div>
-            <div class="chart-bar-fill" style="height:76%;border-radius:6px 6px 0 0;"></div>
-            <div class="chart-bar-label" style="margin-top:6px;">Déc</div>
-          </div>
-          <div class="chart-bar-col" style="flex:1;">
-            <div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;">12 100</div>
-            <div class="chart-bar-fill" style="height:81%;border-radius:6px 6px 0 0;"></div>
-            <div class="chart-bar-label" style="margin-top:6px;">Jan</div>
-          </div>
-          <div class="chart-bar-col" style="flex:1;">
-            <div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;">13 200</div>
-            <div class="chart-bar-fill" style="height:88%;border-radius:6px 6px 0 0;"></div>
-            <div class="chart-bar-label" style="margin-top:6px;">Fév</div>
-          </div>
-          <div class="chart-bar-col" style="flex:1;">
-            <div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;">13 680</div>
-            <div class="chart-bar-fill" style="height:91%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#34d399,#10b981);"></div>
-            <div class="chart-bar-label" style="margin-top:6px;">Mar</div>
-          </div>
-          <div class="chart-bar-col" style="flex:1;">
-            <div style="font-size:10px;color:var(--clr-accent);margin-bottom:4px;font-weight:700;">14 820</div>
-            <div class="chart-bar-fill" style="height:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#a78bfa,#6d28d9);"></div>
-            <div class="chart-bar-label" style="margin-top:6px;color:var(--clr-primary-l);font-weight:700;">Avr</div>
-          </div>
+        <!-- Real Chart -->
+        <div style="height: 240px; position: relative;">
+          <canvas id="revenueLineChart"></canvas>
         </div>
       </div>
 
-      <!-- Subscription Status Donut-like -->
+      <!-- Growth Chart Card -->
       <div class="card">
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px;">Statut des Abonnements</h3>
-        <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
           <div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-              <span style="font-size:13px;font-weight:500;">Actifs</span>
-              <span style="font-size:13px;font-weight:700;color:var(--clr-accent);">201 (81%)</span>
-            </div>
-            <div class="progress-bar"><div class="progress-fill" style="width:81%;background:linear-gradient(90deg,#10b981,#34d399);"></div></div>
-          </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-              <span style="font-size:13px;font-weight:500;">Expirent cette semaine</span>
-              <span style="font-size:13px;font-weight:700;color:var(--clr-gold);">18 (7%)</span>
-            </div>
-            <div class="progress-bar"><div class="progress-fill" style="width:7%;background:linear-gradient(90deg,#f59e0b,#fbbf24);"></div></div>
-          </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-              <span style="font-size:13px;font-weight:500;">Expirés (en attente)</span>
-              <span style="font-size:13px;font-weight:700;color:var(--clr-red);">28 (11%)</span>
-            </div>
-            <div class="progress-bar"><div class="progress-fill" style="width:11%;background:linear-gradient(90deg,#ef4444,#f87171);"></div></div>
-          </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-              <span style="font-size:13px;font-weight:500;">Suspendus</span>
-              <span style="font-size:13px;font-weight:700;color:var(--clr-muted);">5 (2%)</span>
-            </div>
-            <div class="progress-bar"><div class="progress-fill" style="width:2%;background:#475569;"></div></div>
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:2px;">👥 Croissance des Membres</h3>
+            <p style="font-size:13px;color:var(--clr-muted);">Nouveaux inscrits par mois</p>
           </div>
         </div>
-        <div class="divider"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;">
-          <div style="background:var(--clr-surface-2);border-radius:10px;padding:12px;text-align:center;">
-            <div style="font-size:22px;font-weight:800;color:var(--clr-accent);">82%</div>
-            <div style="font-size:12px;color:var(--clr-muted);">Taux de renouvellement</div>
-          </div>
-          <div style="background:var(--clr-surface-2);border-radius:10px;padding:12px;text-align:center;">
-            <div style="font-size:22px;font-weight:800;color:var(--clr-primary-l);">60 TND</div>
-            <div style="font-size:12px;color:var(--clr-muted);">Panier moyen</div>
-          </div>
+        <div style="height: 240px; position: relative;">
+          <canvas id="growthBarChart"></canvas>
         </div>
       </div>
     </div>
 
-    <!-- Recent Activity & Alerts -->
-    <div class="grid-2">
-      <!-- Latest members -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <!-- Subscription Distribution -->
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-          <h3 style="font-size:16px;font-weight:700;">🆕 Derniers membres inscrits</h3>
-          <a href="members.html" style="font-size:13px;color:#a78bfa;font-weight:600;">Voir tous →</a>
-        </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Membre</th>
-              <th>Formule</th>
-              <th>Expire</th>
-              <th>Statut</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <div class="avatar" style="background:#6d28d9;">AM</div>
-                  <div>
-                    <div style="font-weight:600;font-size:14px;">Amine Mzali</div>
-                    <div style="font-size:12px;color:var(--clr-muted);">+216 20 123 456</div>
-                  </div>
-                </div>
-              </td>
-              <td><span class="tag tag-purple">Mensuel Pro</span></td>
-              <td style="color:var(--clr-muted);font-size:13px;">30 Avr 2026</td>
-              <td><span class="status-pill status-active">● Actif</span></td>
-            </tr>
-            <tr>
-              <td>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <div class="avatar" style="background:#059669;">SB</div>
-                  <div>
-                    <div style="font-weight:600;font-size:14px;">Syrine Bouaziz</div>
-                    <div style="font-size:12px;color:var(--clr-muted);">+216 55 987 654</div>
-                  </div>
-                </div>
-              </td>
-              <td><span class="tag tag-orange">Pack 10 séances</span></td>
-              <td style="color:var(--clr-gold);font-size:13px;font-weight:600;">11 Avr 2026</td>
-              <td><span class="status-pill status-expiring">● Expire J-2</span></td>
-            </tr>
-            <tr>
-              <td>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <div class="avatar" style="background:#9333ea;">MK</div>
-                  <div>
-                    <div style="font-weight:600;font-size:14px;">Mehdi Kraiem</div>
-                    <div style="font-size:12px;color:var(--clr-muted);">+216 98 456 123</div>
-                  </div>
-                </div>
-              </td>
-              <td><span class="tag tag-purple">Mensuel Pro</span></td>
-              <td style="color:var(--clr-muted);font-size:13px;">28 Avr 2026</td>
-              <td><span class="status-pill status-active">● Actif</span></td>
-            </tr>
-            <tr>
-              <td>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <div class="avatar" style="background:#d97706;">LR</div>
-                  <div>
-                    <div style="font-weight:600;font-size:14px;">Leila Rezgui</div>
-                    <div style="font-size:12px;color:var(--clr-muted);">+216 25 654 321</div>
-                  </div>
-                </div>
-              </td>
-              <td><span class="tag tag-blue">Trimestriel</span></td>
-              <td style="color:var(--clr-red);font-size:13px;font-weight:600;">01 Avr 2026</td>
-              <td><span class="status-pill status-expired">● Expiré</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Alerts -->
-      <div class="card">
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px;">🔔 Alertes & action requise</h3>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius-md);padding:14px;display:flex;gap:12px;cursor:pointer;" onclick="window.location='subscriptions.html'">
-            <span style="font-size:20px;">⚠️</span>
-            <div>
-              <div style="font-weight:600;font-size:14px;">18 abonnements expirent cette semaine</div>
-              <div style="font-size:12px;color:var(--clr-muted);margin-top:2px;">Consultez la liste des expirations</div>
-              <button class="btn btn-sm btn-accent" style="margin-top:8px;" onclick="event.stopPropagation();">Voir les expirations</button>
-            </div>
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px;">📊 Répartition des Abonnements</h3>
+        <div style="display:grid;grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center;">
+          <div style="height: 200px;">
+            <canvas id="distributionPieChart"></canvas>
           </div>
-
-          <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius-md);padding:14px;display:flex;gap:12px;">
-            <span style="font-size:20px;">✅</span>
-            <div>
-              <div style="font-weight:600;font-size:14px;">12 nouveaux membres ce mois</div>
-              <div style="font-size:12px;color:var(--clr-muted);margin-top:2px;">Record mensuel battu !</div>
-            </div>
-          </div>
-          <div style="background:rgba(109,40,217,0.08);border:1px solid rgba(109,40,217,0.2);border-radius:var(--radius-md);padding:14px;display:flex;gap:12px;">
-            <span style="font-size:20px;">📊</span>
-            <div>
-              <div style="font-weight:600;font-size:14px;">Rapport mensuel disponible</div>
-              <div style="font-size:12px;color:var(--clr-muted);margin-top:2px;">Mars 2026 — Téléchargez maintenant</div>
-              <a href="reports.html" class="btn btn-sm btn-ghost" style="margin-top:8px;display:inline-flex;">Voir rapport →</a>
-            </div>
+          <div id="distribution-stats" style="display:flex;flex-direction:column;gap:12px;">
+            <!-- Will be populated by JS -->
           </div>
         </div>
       </div>
+
+      <!-- Quick Actions -->
+      <div class="card">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px;">⚡ Actions Rapides</h3>
+        <div style="display:grid;grid-template-columns: 1fr 1fr; gap: 12px;">
+          <button class="btn btn-primary" onclick="window.location='members.html?action=add'" style="justify-content:center;">➕ Nouveau Membre</button>
+          <button class="btn btn-ghost" onclick="window.location='subscriptions.html'" style="justify-content:center;">💳 Encaisser</button>
+          <button class="btn btn-ghost" onclick="refreshDashboard()" style="justify-content:center;">🔄 Actualiser</button>
+          <button class="btn btn-accent" onclick="window.location='reports.html'" style="justify-content:center;">📄 Exporter Rapport</button>
+        </div>
+        <div class="divider"></div>
+        <div style="background:rgba(109,40,217,0.1); border:1px solid rgba(109,40,217,0.2); border-radius:var(--radius-md); padding:16px;">
+          <div style="font-weight:700; margin-bottom:4px;">Chiffre d'affaires total</div>
+          <div style="font-size:24px; font-weight:800; font-family:var(--font-display);" id="total-revenue-value">0 TND</div>
+          <div style="font-size:12px; color:var(--clr-muted); margin-top:4px;">Depuis le début de l'activité</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h3 style="font-size:16px;font-weight:700;">🆕 Derniers membres inscrits</h3>
+        <a href="members.html" style="font-size:13px;color:#a78bfa;font-weight:600;">Voir tous →</a>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Membre</th>
+            <th>Formule</th>
+            <th>Expire</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="recent-members-table">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
     </div>
   </main>
 </div>
 
-<script>
-function switchTab(btn, view) {
-  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="../auth.js"></script>
 <script src="dashboard-logic.js"></script>
 </body>

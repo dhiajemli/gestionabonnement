@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choisir un plan - Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">S</div>
+      <span>Subscribo TN</span>
+    </div>
+    <div class="sidebar-menu">
+      <a href="dashboard.html" class="menu-item"><span class="icon">📊</span> Tableau de bord</a>
+      <a href="members.html" class="menu-item"><span class="icon">👥</span> Membres</a>
+      <a href="subscriptions.html" class="menu-item"><span class="icon">💳</span> Abonnements</a>
+      <a href="planning.html" class="menu-item"><span class="icon">📅</span> Planning</a>
+      <a href="payments.html" class="menu-item active"><span class="icon">💰</span> Paiements</a>
+      <a href="notifications.html" class="menu-item"><span class="icon">🔔</span> Notifications</a>
+      <a href="reports.html" class="menu-item"><span class="icon">📈</span> Rapports</a>
+      <a href="settings.html" class="menu-item"><span class="icon">⚙️</span> Paramètres</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>S'abonner à Subscribo</h1>
+        <p>Choisissez la formule qui correspond le mieux à votre établissement.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px;margin-top:40px;" id="plans-container">
+      <!-- Plans will be injected here -->
+    </div>
+  </main>
+
+  <script src="../auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('http://localhost:3000/api/plans');
+        const plans = await res.json();
+        const container = document.getElementById('plans-container');
+        
+        container.innerHTML = plans.map(plan => `
+          <div class="card" style="padding:32px;text-align:center;display:flex;flex-direction:column;transition:transform 0.3s ease;">
+            <div style="width:50px;height:50px;background:${plan.color}22;color:${plan.color};border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:24px;">💎</div>
+            <h3 style="font-size:20px;font-weight:800;margin-bottom:8px;">${plan.name}</h3>
+            <div style="font-size:32px;font-weight:900;margin-bottom:20px;">${plan.price} <span style="font-size:14px;color:var(--clr-muted);">TND</span></div>
+            <div style="flex:1;text-align:left;margin-bottom:30px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--clr-muted);">
+                <span style="color:#10b981;">✓</span> Accès complet au dashboard
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--clr-muted);">
+                <span style="color:#10b981;">✓</span> Support technique 24/7
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--clr-muted);">
+                <span style="color:#10b981;">✓</span> Durée : ${plan.duration_days} jours
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="selectPlan(${plan.id}, ${plan.price})">Choisir ce plan</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Failed to fetch plans:', err);
+      }
+    });
+
+    function selectPlan(id, price) {
+      sessionStorage.setItem('selected_plan', JSON.stringify({ id, price }));
+      window.location.href = 'payment-methods.html';
+    }
+  </script>
+</body>
+</html>

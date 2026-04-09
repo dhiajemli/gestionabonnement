@@ -2,9 +2,15 @@
 document.addEventListener('DOMContentLoaded', () => {
   fetchMembers();
   
-  const addForm = document.getElementById('add-member-form');
+  const addForm = document.querySelector('form');
   if(addForm) {
     addForm.onsubmit = handleCreateMember;
+  }
+
+  // Export CSV
+  const exportBtn = document.querySelector('button:contains("Exporter CSV")') || document.querySelectorAll('.btn-ghost')[1];
+  if(exportBtn) {
+    exportBtn.onclick = exportToCSV;
   }
 });
 
@@ -24,21 +30,11 @@ function renderMembers(data) {
   const tbody = document.getElementById('members-tbody');
   if(!tbody) return;
 
+  const statusMap = { active:['status-active','● Actif'], expiring:['status-expiring','● Expire'], expired:['status-expired','● Expiré'] };
+
   tbody.innerHTML = data.map(m => {
     const initials = (m.first_name[0] + (m.last_name ? m.last_name[0] : '')).toUpperCase();
-    
-    // Sub Status Logic
-    let sCls = 'status-active';
-    let sLabel = '● Aucun';
-    
-    if (m.sub_status) {
-      if (m.sub_status === 'active') { sCls = 'status-active'; sLabel = '● Actif'; }
-      if (m.sub_status === 'expiring') { sCls = 'status-expiring'; sLabel = '● Expire'; }
-      if (m.sub_status === 'expired') { sCls = 'status-expired'; sLabel = '● Expiré'; }
-    } else {
-       sCls = 'status-expired';
-       sLabel = '● Aucun';
-    }
+    const [sCls, sLabel] = statusMap[m.status] || ['status-active', '● Actif'];
     
     return `
       <tr>
@@ -51,13 +47,13 @@ function renderMembers(data) {
             </div>
           </div>
         </td>
-        <td><span class="tag tag-purple">${m.plan_name || '-'}</span></td>
+        <td><span class="tag tag-purple">-</span></td>
         <td style="color:var(--clr-muted);font-size:13px;">${new Date(m.join_date).toLocaleDateString('fr-FR')}</td>
-        <td style="font-size:13px;color:var(--clr-muted);">${m.end_date ? new Date(m.end_date).toLocaleDateString('fr-FR') : '-'}</td>
+        <td style="font-size:13px;color:var(--clr-muted);">-</td>
         <td style="color:var(--clr-muted);font-size:13px;">-</td>
         <td><span class="status-pill ${sCls}">${sLabel}</span></td>
         <td style="padding-right:24px;">
-           <button class="btn btn-ghost btn-sm" onclick="viewMemberDetail('${m.id}')">👁️</button>
+           <button class="btn btn-ghost btn-sm">👁️</button>
         </td>
       </tr>
     `;
@@ -73,12 +69,11 @@ async function handleCreateMember(e) {
     first_name: document.getElementById('f-prenom').value,
     last_name: document.getElementById('f-nom').value,
     phone: document.getElementById('f-tel').value,
-    email: document.getElementById('f-email') ? document.getElementById('f-email').value : '',
+    email: '', // Not in form but in API
   };
 
   const btn = document.getElementById('submit-btn');
   btn.textContent = 'Enregistrement...';
-  btn.disabled = true;
 
   try {
     const res = await fetch('http://localhost:3000/api/members', {
@@ -88,22 +83,38 @@ async function handleCreateMember(e) {
     });
 
     if(res.ok) {
-       btn.textContent = '✅ Succès!';
+       btn.textContent = '✅ Membre créé!';
        setTimeout(() => {
-         closeModal();
          location.reload();
        }, 1000);
     }
   } catch (err) {
     console.error('Failed to create member:', err);
     btn.textContent = '❌ Erreur';
-    btn.disabled = false;
   }
 }
 
-function viewMemberDetail(id) {
-  alert('Détails du membre ' + id + ' (bientôt disponible)');
-}
+function exportToCSV() {
+  if(allMembers.length === 0) return alert('Aucun membre à exporter');
+  
+  const headers = ['Nom', 'Prénom', 'Téléphone', 'Date Inscription', 'Statut'];
+  const rows = allMembers.map(m => [
+    m.last_name, 
+    m.first_name, 
+    m.phone, 
+    m.join_date, 
+    m.status
+  ]);
 
-function openModal() { document.getElementById('modal-overlay').style.display = 'flex'; }
-function closeModal() { document.getElementById('modal-overlay').style.display = 'none'; }
+  let csvContent = "data:text/csv;charset=utf-8," 
+    + headers.join(",") + "\n"
+    + rows.map(e => e.join(",")).join("\n");
+
+  const encodedUri = encodeURI(csvContent);
+  const link = document.createElement("a");
+  link.setAttribute("href", encodedUri);
+  link.setAttribute("download", "subscribo_members.csv");
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
