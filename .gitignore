@@ -1,0 +1,10 @@
+node_modules
+.gemini
+.agents
+.claude
+*.db
+*.sqlite
+.env
+dist
+build
+.DS_Store

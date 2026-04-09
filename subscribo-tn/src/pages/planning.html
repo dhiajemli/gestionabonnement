@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planning — Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <a href="../../index.html" class="logo-mark">
+      <div class="logo-icon">💪</div>
+      <span>Subscribo <span class="gradient-text">TN</span></span>
+    </a>
+  </div>
+  <p class="nav-section-label">Principal</p>
+  <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+  <a href="members.html" class="nav-item"><span class="nav-icon">👥</span> Membres <span class="nav-badge">247</span></a>
+  <a href="subscriptions.html" class="nav-item"><span class="nav-icon">📋</span> Abonnements</a>
+  <a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Rapports</a>
+  <p class="nav-section-label" style="margin-top:12px;">Gestion</p>
+  <a href="planning.html" class="nav-item active"><span class="nav-icon">🗓️</span> Planning des cours</a>
+  <a href="notifications.html" class="nav-item"><span class="nav-icon">💬</span> Notifications</a>
+  <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Paramètres</a>
+  <a href="#" onclick="logout()" class="nav-item" style="color:var(--clr-red); margin-top:20px;">
+    <span class="nav-icon">🚪</span> Se déconnecter
+  </a>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="avatar" id="user-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);width:38px;height:38px;">??</div>
+      <div class="sidebar-user-info">
+        <div class="name" id="user-name">Propriétaire</div>
+        <div class="role" id="user-gym">Gérant — Établissement</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="dash-layout">
+  <header class="topbar">
+    <div class="topbar-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Rechercher un cours..." />
+    </div>
+    <div class="topbar-actions">
+      <div class="icon-btn" onclick="window.location='notifications.html'">🔔<div class="notif-dot"></div></div>
+      <div class="avatar" id="top-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);cursor:pointer;" onclick="window.location='settings.html'">??</div>
+    </div>
+  </header>
+
+  <main class="dash-content">
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <h1>Planning des cours</h1>
+        <p>Gérez l'emploi du temps des séances et les coachs.</p>
+      </div>
+      <button class="btn btn-primary">➕ Ajouter une séance</button>
+    </div>
+
+    <div class="card" style="padding:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div style="display:flex;gap:12px;">
+          <button class="btn btn-ghost btn-sm" id="prev-week">← Semaine précédente</button>
+          <button class="btn btn-ghost btn-sm" id="next-week">Semaine suivante →</button>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;">9 Avril — 15 Avril 2026</h3>
+        <div class="tab-group">
+          <button class="tab-btn active">Semaine</button>
+          <button class="tab-btn">Jour</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:80px repeat(7, 1fr);gap:1px;background:var(--clr-border);border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--clr-border);">
+        <!-- Header Row -->
+        <div style="background:var(--clr-surface-2);padding:12px;text-align:center;font-size:12px;font-weight:700;color:var(--clr-muted);">Heure</div>
+        <div style="background:var(--clr-surface-2);padding:12px;text-align:center;font-size:12px;font-weight:700;">Lun 09</div>
+        <div style="background:var(--clr-surface-2);padding:12px;text-align:center;font-size:12px;font-weight:700;">Mar 10</div>
+        <div style="background:var(--clr-surface-2);padding:12px;text-align:center;font-size:12px;font-weight:700;color:var(--clr-accent);">Mer 11</div>
+        <div style="background:var(--clr-surface-2);padding:12px;text-align:center;font-size:12px;font-weight:700;">Jeu 12</div>
+        <div style="background:var(--clr-surface-2);padding:12px;text-align:center;font-size:12px;font-weight:700;">Ven 13</div>
+        <div style="background:var(--clr-surface-2);padding:12px;text-align:center;font-size:12px;font-weight:700;">Sam 14</div>
+        <div style="background:var(--clr-surface-2);padding:12px;text-align:center;font-size:12px;font-weight:700;">Dim 15</div>
+
+        <!-- Time Slots (Simple example) -->
+        <div style="background:var(--clr-surface);padding:12px;text-align:center;font-size:11px;color:var(--clr-muted);">08:00</div>
+        <div style="background:var(--clr-surface);padding:8px;">
+          <div style="background:rgba(109,40,217,0.15);border-left:3px solid var(--clr-primary);padding:8px;border-radius:4px;font-size:11px;">
+            <div style="font-weight:700;">CrossFit</div>
+            <div style="opacity:0.7;">Amine · 1h</div>
+          </div>
+        </div>
+        <div style="background:var(--clr-surface);padding:8px;"></div>
+        <div style="background:var(--clr-surface);padding:8px;">
+          <div style="background:rgba(16,185,129,0.15);border-left:3px solid var(--clr-accent);padding:8px;border-radius:4px;font-size:11px;">
+            <div style="font-weight:700;">Yoga</div>
+            <div style="opacity:0.7;">Syrine · 45m</div>
+          </div>
+        </div>
+        <div style="background:var(--clr-surface);padding:8px;"></div>
+        <div style="background:var(--clr-surface);padding:8px;"></div>
+        <div style="background:var(--clr-surface);padding:8px;"></div>
+        <div style="background:var(--clr-surface);padding:8px;"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../auth.js"></script>
+<script src="planning-logic.js"></script>
+</body>
+</html>

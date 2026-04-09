@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscribo TN — Gérez vos abonnements comme un pro</title>
+  <meta name="description" content="La plateforme SaaS dédiée aux salles de sport, clubs et centres de formation en Tunisie. Gérez vos membres, abonnements et paiements depuis un seul tableau de bord." />
+  <meta property="og:title" content="Subscribo TN — Gestion d'abonnements pour gyms et clubs" />
+  <meta property="og:description" content="Simplifiez la gestion de votre salle de sport en Tunisie. Zéro papier. Zéro Excel. 100% digital." />
+  <link rel="stylesheet" href="src/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Subscribo TN",
+    "applicationCategory": "BusinessApplication",
+    "offers": { "@type": "Offer", "priceCurrency": "TND", "price": "49" },
+    "description": "Plateforme SaaS de gestion d'abonnements pour salles de sport et clubs en Tunisie"
+  }
+  </script>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="landing-nav" id="navbar" role="navigation" aria-label="Navigation principale">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-mark" style="display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:22px;font-weight:800;">
+        <div class="logo-icon">💪</div>
+        <span>Subscribo <span class="gradient-text">TN</span></span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="#fonctionnalites" class="nav-link">Fonctionnalités</a>
+        <a href="#tarifs" class="nav-link">Tarifs</a>
+        <a href="#temoignages" class="nav-link">Témoignages</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="login.html" class="btn btn-ghost btn-sm">Se connecter</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Essai gratuit →</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero" role="banner">
+  <div class="hero-grid"></div>
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+
+  <!-- Hero Mockup (right side) -->
+  <div class="hero-mockup animate-float">
+    <div class="mockup-window">
+      <div class="mockup-topbar">
+        <div class="mockup-dot" style="background:#ff5f57"></div>
+        <div class="mockup-dot" style="background:#febc2e"></div>
+        <div class="mockup-dot" style="background:#28c840"></div>
+        <span style="font-size:12px;color:var(--clr-muted);margin-left:8px;">Dashboard — Subscribo TN</span>
+      </div>
+      <div class="mockup-body">
+        <!-- Mini stats -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--clr-surface-2);border-radius:10px;padding:12px;">
+            <div style="font-size:11px;color:var(--clr-muted);margin-bottom:4px;">Membres actifs</div>
+            <div style="font-size:22px;font-weight:800;font-family:var(--font-display);">247</div>
+            <div style="font-size:11px;color:var(--clr-accent);">▲ +12 ce mois</div>
+          </div>
+          <div style="background:var(--clr-surface-2);border-radius:10px;padding:12px;">
+            <div style="font-size:11px;color:var(--clr-muted);margin-bottom:4px;">Revenus (TND)</div>
+            <div style="font-size:22px;font-weight:800;font-family:var(--font-display);">14 820</div>
+            <div style="font-size:11px;color:var(--clr-accent);">▲ +8.4%</div>
+          </div>
+        </div>
+        <!-- Mini member row -->
+        <div style="background:var(--clr-surface-2);border-radius:10px;padding:12px;margin-bottom:10px;">
+          <div style="font-size:11px;color:var(--clr-muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Derniers membres</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="avatar" style="width:28px;height:28px;background:#6d28d9;font-size:11px;">AM</div>
+                <span style="font-size:12px;font-weight:500;">Amine Mzali</span>
+              </div>
+              <span class="status-pill status-active" style="font-size:10px;padding:2px 8px;">Actif</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="avatar" style="width:28px;height:28px;background:#059669;font-size:11px;">SB</div>
+                <span style="font-size:12px;font-weight:500;">Syrine Ben Ali</span>
+              </div>
+              <span class="status-pill status-expiring" style="font-size:10px;padding:2px 8px;">Expire dans 2j</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="avatar" style="width:28px;height:28px;background:#9333ea;font-size:11px;">MK</div>
+                <span style="font-size:12px;font-weight:500;">Mehdi Kraiem</span>
+              </div>
+              <span class="status-pill status-active" style="font-size:10px;padding:2px 8px;">Actif</span>
+            </div>
+          </div>
+        </div>
+        <!-- Mini bar chart -->
+        <div style="background:var(--clr-surface-2);border-radius:10px;padding:12px;">
+          <div style="font-size:11px;color:var(--clr-muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Revenus mensuels</div>
+          <div class="chart-bar" style="height:60px;">
+            <div class="chart-bar-col"><div class="chart-bar-fill" style="height:40%;"></div><div class="chart-bar-label">J</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-fill" style="height:60%;"></div><div class="chart-bar-label">F</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-fill" style="height:55%;"></div><div class="chart-bar-label">M</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-fill" style="height:75%;background:linear-gradient(180deg,#34d399,#10b981)"></div><div class="chart-bar-label">A</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-fill" style="height:80%;"></div><div class="chart-bar-label">M</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-fill" style="height:100%;background:linear-gradient(180deg,#a78bfa,#6d28d9)"></div><div class="chart-bar-label">J</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:10;padding-top:100px;padding-bottom:80px;">
+    <div class="hero-content animate-fade-in">
+      <div class="gradient-badge">
+        <span class="badge-dot"></span>
+        ✅ Fait pour la Tunisie
+      </div>
+      <h1>
+        Gérez vos abonnements<br />
+        <span class="gradient-text">sans effort.</span>
+      </h1>
+      <p>
+        La première plateforme SaaS conçue pour les salles de sport, clubs et centres de formation tunisiens. Fini les Excel et les carnets papier — bienvenue dans l'ère numérique.
+      </p>
+      <div class="hero-btns">
+        <a href="signup.html" class="btn btn-primary btn-lg" id="hero-cta-primary">
+          🚀 Démarrer gratuitement
+        </a>
+        <a href="#fonctionnalites" class="btn btn-ghost btn-lg">Voir la démo →</a>
+      </div>
+      <div class="hero-social-proof">
+        <div class="avatar-stack">
+          <div class="av avatar" style="background:#6d28d9;">AM</div>
+          <div class="av avatar" style="background:#059669;">SB</div>
+          <div class="av avatar" style="background:#9333ea;">MK</div>
+          <div class="av avatar" style="background:#d97706;">LR</div>
+        </div>
+        <div class="trust-text">
+          <strong>+120 établissements</strong> font confiance à Subscribo TN
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ LOGOS BELT ═══════════ -->
+<section class="section-sm" style="border-top:1px solid var(--clr-border);border-bottom:1px solid var(--clr-border);">
+  <div class="container" style="text-align:center;">
+    <p style="font-size:13px;color:var(--clr-faint);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:24px;">Ils utilisent déjà Subscribo TN</p>
+    <div style="display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap;opacity:0.5;">
+      <div style="font-size:16px;font-weight:700;color:var(--clr-muted);">🏋️ FitClub Tunis</div>
+      <div style="font-size:16px;font-weight:700;color:var(--clr-muted);">⚽ Club Sportif Sousse</div>
+      <div style="font-size:16px;font-weight:700;color:var(--clr-muted);">🥋 Dojo Sfax</div>
+      <div style="font-size:16px;font-weight:700;color:var(--clr-muted);">🏊 Piscine Olympique</div>
+      <div style="font-size:16px;font-weight:700;color:var(--clr-muted);">🎾 Padel Arena TN</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FEATURES ═══════════ -->
+<section class="section" id="fonctionnalites">
+  <div class="container">
+    <div class="container-sm" style="text-align:center;margin-bottom:60px;">
+      <div class="gradient-badge" style="margin:0 auto 16px;">✨ Fonctionnalités</div>
+      <h2 style="font-size:clamp(30px,4vw,48px);font-weight:900;font-family:var(--font-display);line-height:1.15;margin-bottom:16px;">
+        Tout ce dont vous avez besoin,<br /><span class="gradient-text">rien de superflu.</span>
+      </h2>
+      <p style="font-size:16px;color:var(--clr-muted);max-width:560px;margin:0 auto;line-height:1.7;">
+        Subscribo TN a été conçu en écoutant <strong style="color:var(--clr-text);">des dizaines de gérants</strong> de salles de sport et de clubs tunisiens.
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-fade-in">
+        <div class="feature-icon">👥</div>
+        <h3>Gestion des membres</h3>
+        <p>Créez des profils complets, ajoutez des photos, gérez les informations de contact et les historiques en quelques clics.</p>
+      </div>
+      <div class="feature-card animate-fade-in delay-100">
+        <div class="feature-icon">📋</div>
+        <h3>Suivi des abonnements</h3>
+        <p>Visualisez en temps réel qui est actif, qui expire bientôt, et qui est en retard. Filtres intelligents inclus.</p>
+      </div>
+      <div class="feature-card animate-fade-in delay-200">
+        <div class="feature-icon">💬</div>
+        <h3>Notifications membres</h3>
+        <p>Gardez le contact avec vos membres et informez-les des nouveautés de votre salle.</p>
+      </div>
+      <div class="feature-card animate-fade-in">
+        <div class="feature-icon">💰</div>
+        <h3>Suivi des inscriptions</h3>
+        <p>Gardez une trace de toutes les inscriptions et des montants encaissés manuellement.</p>
+      </div>
+      <div class="feature-card animate-fade-in delay-100">
+        <div class="feature-icon">📊</div>
+        <h3>Rapports & analytique</h3>
+        <p>Chiffre d'affaires mensuel, taux de renouvellement, membres les plus actifs — toutes vos métriques en un coup d'œil.</p>
+      </div>
+      <div class="feature-card animate-fade-in delay-200">
+        <div class="feature-icon">🔐</div>
+        <h3>Contrôle d'accès</h3>
+        <p>Chaque membre reçoit un QR code unique. Intégrez nos APIs à vos tourniquets et lecteurs biométriques existants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WORKFLOW ═══════════ -->
+<section class="section" style="background:linear-gradient(180deg,transparent,rgba(109,40,217,0.05),transparent);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+      <div>
+        <div class="gradient-badge" style="margin-bottom:16px;">🔄 Workflow</div>
+        <h2 style="font-size:clamp(26px,3.5vw,40px);font-weight:900;font-family:var(--font-display);line-height:1.2;margin-bottom:16px;">Le cycle de vie de l'abonnement,<br/><span class="gradient-text">entièrement automatisé.</span></h2>
+        <p style="color:var(--clr-muted);font-size:15px;line-height:1.7;margin-bottom:36px;">De l'inscription au renouvellement, chaque étape est guidée et automatisée pour que vous ne perdiez aucun centime.</p>
+        <a href="login.html" class="btn btn-primary">Voir le dashboard →</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(109,40,217,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">1️⃣</div>
+          <div>
+            <h4 style="font-weight:700;margin-bottom:4px;">Inscription</h4>
+            <p style="font-size:14px;color:var(--clr-muted);">Créez un profil membre, choisissez l'offre, enregistrez le paiement. QR code généré instantanément.</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(16,185,129,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">2️⃣</div>
+          <div>
+            <h4 style="font-weight:700;margin-bottom:4px;">Phase active</h4>
+            <p style="font-size:14px;color:var(--clr-muted);">Accès validé par QR code. Le membre réserve ses séances via le portail membre.</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">3️⃣</div>
+          <div>
+            <h4 style="font-weight:700;margin-bottom:4px;">Suivi de l'expiration</h4>
+            <p style="font-size:14px;color:var(--clr-muted);">Visualisez les membres arrivant à échéance sur votre tableau de bord.</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(239,68,68,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">4️⃣</div>
+          <div>
+            <h4 style="font-weight:700;margin-bottom:4px;">Expiration & renouvellement</h4>
+            <p style="font-size:14px;color:var(--clr-muted);">Le QR se désactive à l'expiration. Renouvellement en 1 clic dès que le paiement est enregistré.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<section class="section" id="tarifs">
+  <div class="container">
+    <div class="container-sm" style="text-align:center;margin-bottom:60px;">
+      <div class="gradient-badge" style="margin:0 auto 16px;">💳 Tarifs</div>
+      <h2 style="font-size:clamp(30px,4vw,48px);font-weight:900;font-family:var(--font-display);line-height:1.15;margin-bottom:16px;">Simple. Transparent.<br/><span class="gradient-text">Pas de surprises.</span></h2>
+      <p style="color:var(--clr-muted);font-size:16px;">Tous les tarifs en Dinars Tunisiens (TND). Annulez à tout moment.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">49 <span style="font-size:20px;font-weight:400;color:var(--clr-muted);">TND</span></div>
+        <div class="pricing-period">par mois · facturation mensuelle</div>
+        <div class="pricing-desc">Parfait pour les petites salles qui débutent leur digitalisation.</div>
+        <div class="divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check">✓</span> Jusqu'à 100 membres actifs</div>
+          <div class="pricing-feature"><span class="check">✓</span> Gestion des abonnements</div>
+          <div class="pricing-feature"><span class="check">✓</span> Suivi des inscriptions</div>
+          <div class="pricing-feature"><span class="check">✓</span> Tableau de bord simple</div>
+        </div>
+        <a href="signup.html" class="btn btn-ghost" style="width:100%;justify-content:center;" id="cta-starter">Commencer</a>
+      </div>
+      <!-- Pro -->
+      <div class="pricing-card popular">
+        <div class="popular-tag">⭐ Plus populaire</div>
+        <div class="pricing-name">Pro</div>
+        <div class="pricing-price">99 <span style="font-size:20px;font-weight:400;color:var(--clr-muted);">TND</span></div>
+        <div class="pricing-period">par mois · facturation mensuelle</div>
+        <div class="pricing-desc">Pour les salles de sport et clubs de taille moyenne souhaitant tout automatiser.</div>
+        <div class="divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check">✓</span> Jusqu'à 500 membres actifs</div>
+          <div class="pricing-feature"><span class="check">✓</span> Gestion des abonnements avancée</div>
+          <div class="pricing-feature"><span class="check">✓</span> QR code + Contrôle d'accès</div>
+          <div class="pricing-feature"><span class="check">✓</span> Réservation de cours en ligne</div>
+          <div class="pricing-feature"><span class="check">✓</span> Rapports analytiques complets</div>
+        </div>
+        <a href="signup.html" class="btn btn-primary" style="width:100%;justify-content:center;" id="cta-pro">Essai gratuit 14 jours →</a>
+      </div>
+      <!-- Enterprise -->
+      <div class="pricing-card">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price" style="font-size:32px;">Sur mesure</div>
+        <div class="pricing-period">tarification personnalisée</div>
+        <div class="pricing-desc">Pour les chaînes de salles, fédérations sportives et grandes structures multi-sites.</div>
+        <div class="divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check">✓</span> Membres illimités</div>
+          <div class="pricing-feature"><span class="check">✓</span> Multi-sites / Multi-branches</div>
+          <div class="pricing-feature"><span class="check">✓</span> Application mobile marque blanche</div>
+          <div class="pricing-feature"><span class="check">✓</span> API complète & intégrations</div>
+          <div class="pricing-feature"><span class="check">✓</span> Manager dédié</div>
+          <div class="pricing-feature"><span class="check">✓</span> SLA & support prioritaire</div>
+          <div class="pricing-feature"><span class="check">✓</span> Formation équipe incluse</div>
+        </div>
+        <a href="mailto:contact@subscribotn.com" class="btn btn-ghost" style="width:100%;justify-content:center;" id="cta-enterprise">Nous contacter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="section" id="temoignages">
+  <div class="container">
+    <div class="container-sm" style="text-align:center;margin-bottom:60px;">
+      <div class="gradient-badge" style="margin:0 auto 16px;">💬 Témoignages</div>
+      <h2 style="font-size:clamp(28px,4vw,44px);font-weight:900;font-family:var(--font-display);">Ils ont transformé<br/><span class="gradient-text">leur gestion.</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div class="testimonial-card animate-fade-in">
+        <div style="color:#f59e0b;font-size:18px;">★★★★★</div>
+        <p>"Avant, je passais 2 heures par jour sur Excel pour suivre mes abonnements. Avec Subscribo TN, ça prend 10 minutes. Le ROI est immédiat."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background:#6d28d9;">AM</div>
+          <div class="info"><div class="name">Amine Mzali</div><div class="role">Gérant — FitZone Tunis</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-fade-in delay-100">
+        <div style="color:#f59e0b;font-size:18px;">★★★★★</div>
+        <p>"L'ergonomie de Subscribo TN est exceptionnelle. Toute mon équipe a pu prendre l'outil en main en moins d'une heure. Une vraie réussite."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background:#059669;">SB</div>
+          <div class="info"><div class="name">Syrine Bouaziz</div><div class="role">Coach & Gérante — Studio Yoga Sfax</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-fade-in delay-200">
+        <div style="color:#f59e0b;font-size:18px;">★★★★★</div>
+        <p>"J'ai 3 salles à Sousse. Avant, c'était ingérable. Avec la version Enterprise, je vois tout depuis un seul tableau de bord. Parfait."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background:#9333ea;">MK</div>
+          <div class="info"><div class="name">Mehdi Kraiem</div><div class="role">Directeur — Groupe ProFit Sousse</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="section" id="faq">
+  <div class="container-sm">
+    <div style="text-align:center;margin-bottom:48px;">
+      <div class="gradient-badge" style="margin:0 auto 16px;">❓ FAQ</div>
+      <h2 style="font-size:clamp(26px,3.5vw,42px);font-weight:900;font-family:var(--font-display);">Questions fréquentes</h2>
+    </div>
+    <div class="faq-item" data-faq>
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Puis-je importer mes données existantes depuis Excel ? <span class="faq-chevron">▾</span>
+      </div>
+      <div class="faq-answer">Oui. Notre outil d'import CSV vous permet de migrer tous vos membres, abonnements et historiques de paiement en quelques minutes. Notre équipe vous accompagne gratuitement lors de l'onboarding.</div>
+    </div>
+    <div class="faq-item" data-faq>
+      <div class="faq-question" onclick="toggleFaq(this)">
+        La plateforme fonctionne-t-elle sans connexion internet ? <span class="faq-chevron">▾</span>
+      </div>
+      <div class="faq-answer">Un mode hors-ligne basique est disponible pour valider les QR codes. Les données se synchronisent automatiquement dès que la connexion est rétablie.</div>
+    </div>
+    <div class="faq-item" data-faq>
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Puis-je personnaliser les formules ? <span class="faq-chevron">▾</span>
+      </div>
+      <div class="faq-answer">Absolument. Vous pouvez créer un nombre illimité de forfaits (mensuel, trimestriel, à la séance, etc.) avec vos propres tarifs et durées.</div>
+    </div>
+    <div class="faq-item" data-faq>
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Mes données sont-elles sécurisées ? <span class="faq-chevron">▾</span>
+      </div>
+      <div class="faq-answer">Toutes les données sont hébergées sur des serveurs sécurisés, chiffrées en transit (TLS 1.3) et au repos (AES-256). Sauvegardes automatiques quotidiennes et conformité RGPD.</div>
+    </div>
+    <div class="faq-item" data-faq>
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Y a-t-il un engagement minimum ? <span class="faq-chevron">▾</span>
+      </div>
+      <div class="faq-answer">Non. L'abonnement est mensuel et peut être annulé à tout moment. Nous proposons également une remise de 20% pour les engagements annuels.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA BANNER ═══════════ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section">
+      <div class="glow-orb" style="width:300px;height:300px;background:rgba(109,40,217,0.3);top:-100px;left:50%;transform:translateX(-50%);"></div>
+      <div style="position:relative;z-index:2;">
+        <div class="gradient-badge" style="margin:0 auto 20px;">🎯 Prêt à décoller ?</div>
+        <h2>Digitalisez votre salle aujourd'hui.<br/><span class="gradient-text">14 jours gratuits.</span></h2>
+        <p style="color:var(--clr-muted);font-size:16px;max-width:500px;margin:16px auto 36px;line-height:1.7;">Sans engagement. Sans carte bancaire. Configuré en moins de 10 minutes.</p>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+          <a href="signup.html" class="btn btn-primary btn-lg" id="cta-final">🚀 Créer mon compte gratuit</a>
+          <a href="login.html" class="btn btn-ghost btn-lg">📞 Planifier une démo</a>
+        </div>
+        <p style="color:var(--clr-faint);font-size:13px;margin-top:20px;">Rejoignez +120 établissements qui font confiance à Subscribo TN</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:20px;font-weight:800;margin-bottom:8px;">
+          <div class="logo-icon" style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6d28d9,#9333ea);display:flex;align-items:center;justify-content:center;">💪</div>
+          Subscribo TN
+        </div>
+        <p class="footer-desc">La plateforme de gestion d'abonnements conçue pour les salles de sport et clubs tunisiens. Simple, puissant, local.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produit</h4>
+        <a href="#fonctionnalites" class="footer-link">Fonctionnalités</a>
+        <a href="#tarifs" class="footer-link">Tarifs</a>
+        <a href="#" class="footer-link">Changelog</a>
+        <a href="login.html" class="footer-link">Dashboard démo</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <a href="signup.html" class="btn btn-primary">Essai gratuit</a>
+        <a href="login.html" class="btn btn-ghost">Se connecter</a>
+        <a href="#faq" class="footer-link">FAQ</a>
+        <a href="#" class="footer-link">Support</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:contact@subscribotn.com" class="footer-link">contact@subscribotn.com</a>
+        <a href="tel:+21671000000" class="footer-link">+216 71 000 000</a>
+        <a href="#" class="footer-link">Tunis, Tunisie 🇹🇳</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Subscribo TN. Tous droits réservés.</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#" class="footer-link" style="margin:0;">Confidentialité</a>
+        <a href="#" class="footer-link" style="margin:0;">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// FAQ toggle
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Intersection observer for animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.animate-fade-in').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

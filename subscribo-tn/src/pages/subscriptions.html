@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abonnements — Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <a href="../../index.html" class="logo-mark">
+      <div class="logo-icon">💪</div>
+      <span>Subscribo <span class="gradient-text">TN</span></span>
+    </a>
+  </div>
+  <p class="nav-section-label">Principal</p>
+  <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+  <a href="members.html" class="nav-item"><span class="nav-icon">👥</span> Membres <span class="nav-badge">247</span></a>
+  <a href="subscriptions.html" class="nav-item active"><span class="nav-icon">📋</span> Abonnements</a>
+
+  <a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Rapports</a>
+  <p class="nav-section-label" style="margin-top:12px;">Gestion</p>
+  <a href="planning.html" class="nav-item"><span class="nav-icon">🗓️</span> Planning des cours</a>
+  <a href="notifications.html" class="nav-item"><span class="nav-icon">💬</span> Notifications</a>
+  <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Paramètres</a>
+  <a href="#" onclick="logout()" class="nav-item" style="color:var(--clr-red); margin-top:20px;">
+    <span class="nav-icon">🚪</span> Se déconnecter
+  </a>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="avatar" id="user-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);width:38px;height:38px;">??</div>
+      <div class="sidebar-user-info">
+        <div class="name" id="user-name">Propriétaire</div>
+        <div class="role" id="user-gym">Gérant — Établissement</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="dash-layout">
+  <header class="topbar">
+    <div class="topbar-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Rechercher un abonnement..." aria-label="Rechercher un abonnement" />
+    </div>
+    <div class="topbar-actions">
+      <div class="icon-btn" onclick="window.location='notifications.html'">🔔<div class="notif-dot"></div></div>
+      <div class="avatar" id="top-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);cursor:pointer;" onclick="window.location='settings.html'">??</div>
+    </div>
+  </header>
+
+  <main class="dash-content">
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <h1>Abonnements</h1>
+        <p>Suivi et gestion de tous les abonnements de votre salle.</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary" id="new-sub-btn" onclick="openModal()">➕ Nouvel abonnement</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="margin-bottom:24px;">
+      <div class="stat-card">
+        <div class="label">📋 Total abonnements</div>
+        <div class="value">252</div>
+        <div class="delta delta-up">▲ Ce mois: 12 nouveaux</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">💎 Mensuel Pro</div>
+        <div class="value" style="color:#a78bfa;">130</div>
+        <div class="delta" style="color:var(--clr-muted);">51% du total</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">🎯 Pack séances</div>
+        <div class="value" style="color:var(--clr-gold);">75</div>
+        <div class="delta" style="color:var(--clr-muted);">30% du total</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">📅 Trimestriel + Annuel</div>
+        <div class="value" style="color:var(--clr-accent);">47</div>
+        <div class="delta" style="color:var(--clr-muted);">19% du total</div>
+      </div>
+    </div>
+
+    <!-- Alert Banner -->
+
+
+    <!-- Grid of plans -->
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="card" style="border-top:3px solid #a78bfa;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-weight:700;font-size:15px;">💎 Mensuel Pro</span>
+          <span class="tag tag-purple">80 TND/mois</span>
+        </div>
+        <div style="font-size:28px;font-weight:800;font-family:var(--font-display);">130</div>
+        <div style="font-size:13px;color:var(--clr-muted);margin-bottom:12px;">abonnés actifs</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:81%;background:linear-gradient(90deg,#8b5cf6,#a78bfa);"></div></div>
+        <div style="font-size:12px;color:var(--clr-muted);margin-top:6px;">Taux de renouvellement: 81%</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--clr-gold);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-weight:700;font-size:15px;">🎯 Pack 10 séances</span>
+          <span class="tag tag-orange">120 TND</span>
+        </div>
+        <div style="font-size:28px;font-weight:800;font-family:var(--font-display);">75</div>
+        <div style="font-size:13px;color:var(--clr-muted);margin-bottom:12px;">packs actifs</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:75%;background:linear-gradient(90deg,#f59e0b,#fbbf24);"></div></div>
+        <div style="font-size:12px;color:var(--clr-muted);margin-top:6px;">Taux de renouvellement: 75%</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--clr-accent);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-weight:700;font-size:15px;">📅 Trimestriel</span>
+          <span class="tag tag-green">220 TND/trim.</span>
+        </div>
+        <div style="font-size:28px;font-weight:800;font-family:var(--font-display);">32</div>
+        <div style="font-size:13px;color:var(--clr-muted);margin-bottom:12px;">abonnés actifs</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:89%;background:linear-gradient(90deg,#10b981,#34d399);"></div></div>
+        <div style="font-size:12px;color:var(--clr-muted);margin-top:6px;">Taux de renouvellement: 89%</div>
+      </div>
+    </div>
+
+    <!-- Subscriptions Table -->
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="padding:20px 24px;border-bottom:1px solid var(--clr-border);display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-size:16px;font-weight:700;">Liste des abonnements à surveiller</h3>
+        <select style="background:var(--clr-surface-2);border:1px solid var(--clr-border);color:var(--clr-text);padding:7px 12px;border-radius:var(--radius-sm);font-size:13px;cursor:pointer;outline:none;" id="sub-filter" onchange="filterSubs(this.value)">
+          <option value="all">Tous les statuts</option>
+          <option value="expiring">Expirent bientôt</option>
+          <option value="expired">Expirés</option>
+          <option value="active">Actifs</option>
+        </select>
+      </div>
+      <table class="data-table" id="subs-table">
+        <thead>
+          <tr>
+            <th style="padding-left:24px;">Membre</th>
+            <th>Formule</th>
+            <th>Début</th>
+            <th>Fin</th>
+            <th>Montant</th>
+            <th>Statut</th>
+            <th style="padding-right:24px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="subs-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- ADD SUB MODAL -->
+<div id="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-xl);padding:32px;width:540px;max-width:90vw;position:relative;">
+    <button onclick="closeModal()" style="position:absolute;top:16px;right:16px;background:var(--clr-surface-2);border:1px solid var(--clr-border);color:var(--clr-text);width:32px;height:32px;border-radius:8px;cursor:pointer;">✕</button>
+    <h2 style="font-size:20px;font-weight:800;margin-bottom:24px;">Nouvel abonnement</h2>
+    <form onsubmit="submitSub(event)">
+      <div style="margin-bottom:16px;">
+        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Membre</label>
+        <select id="sub-member-id" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" required>
+          <option value="">Chargement des membres...</option>
+        </select>
+      </div>
+      <div style="margin-bottom:24px;">
+        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Formule</label>
+        <select id="sub-plan-id" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;cursor:pointer;" required>
+          <option value="">Chargement des plans...</option>
+        </select>
+      </div>
+      <div style="margin-bottom:24px;">
+        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Date de début</label>
+        <input type="date" id="sub-start-date" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" required />
+      </div>
+      <div id="sub-error" style="color:var(--clr-red);font-size:13px;margin-bottom:16px;display:none;"

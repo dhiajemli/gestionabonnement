@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paramètres — Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <a href="../../index.html" class="logo-mark">
+      <div class="logo-icon">💪</div>
+      <span>Subscribo <span class="gradient-text">TN</span></span>
+    </a>
+  </div>
+  <p class="nav-section-label">Principal</p>
+  <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+  <a href="members.html" class="nav-item"><span class="nav-icon">👥</span> Membres <span class="nav-badge">247</span></a>
+  <a href="subscriptions.html" class="nav-item"><span class="nav-icon">📋</span> Abonnements</a>
+  <a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Rapports</a>
+  <p class="nav-section-label" style="margin-top:12px;">Gestion</p>
+  <a href="planning.html" class="nav-item"><span class="nav-icon">🗓️</span> Planning des cours</a>
+  <a href="notifications.html" class="nav-item"><span class="nav-icon">💬</span> Notifications</a>
+  <a href="settings.html" class="nav-item active"><span class="nav-icon">⚙️</span> Paramètres</a>
+  <a href="#" onclick="logout()" class="nav-item" style="color:var(--clr-red); margin-top:20px;">
+    <span class="nav-icon">🚪</span> Se déconnecter
+  </a>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="avatar" id="user-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);width:38px;height:38px;">??</div>
+      <div class="sidebar-user-info">
+        <div class="name" id="user-name">Propriétaire</div>
+        <div class="role" id="user-gym">Gérant — Établissement</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="dash-layout">
+  <header class="topbar">
+    <div class="topbar-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Rechercher un paramètre..." />
+    </div>
+    <div class="topbar-actions">
+      <div class="icon-btn" onclick="window.location='notifications.html'">🔔<div class="notif-dot"></div></div>
+      <div class="avatar" id="top-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);cursor:pointer;" onclick="window.location='settings.html'">??</div>
+    </div>
+  </header>
+
+  <main class="dash-content">
+    <div class="page-header">
+      <h1>Paramètres</h1>
+      <p>Configurez les informations de votre salle et vos préférences.</p>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns: 280px 1fr;">
+      <div class="card" style="padding:12px;">
+        <a href="#" class="nav-item active" style="margin-bottom:4px;"><span class="nav-icon">🏠</span> Établissement</a>
+        <a href="#" class="nav-item" style="margin-bottom:4px;"><span class="nav-icon">💳</span> Formules & Tarifs</a>
+        <a href="#" class="nav-item" style="margin-bottom:4px;"><span class="nav-icon">👥</span> Équipe & Coachs</a>
+        <a href="#" class="nav-item" style="margin-bottom:4px;"><span class="nav-icon">🔔</span> Rappels & SMS</a>
+        <a href="#" class="nav-item" style="margin-bottom:4px;"><span class="nav-icon">🔒</span> Sécurité</a>
+      </div>
+
+      <div class="card" style="padding:32px;">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:24px;">Profil de la salle</h3>
+        <form id="settings-form">
+          <div style="display:flex;align-items:center;gap:24px;margin-bottom:32px;">
+            <div class="avatar" id="settings-avatar" style="width:80px;height:80px;font-size:24px;background:linear-gradient(135deg,#6d28d9,#9333ea);">??</div>
+            <div>
+              <button type="button" class="btn btn-ghost btn-sm">Changer le logo</button>
+              <p style="font-size:12px;color:var(--clr-muted);margin-top:8px;">JPG ou PNG. Max 800 Ko.</p>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
+            <div>
+              <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Nom de la salle</label>
+              <input type="text" id="settings-gym-name" value="FitZone Tunis" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" />
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Nom du gérant</label>
+              <input type="text" id="settings-owner-name" value="Propriétaire" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:32px;">
+            <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Localisation</label>
+            <input type="text" id="settings-gym-location" value="Tunis" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" />
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary" id="save-btn">Sauvegarder les modifications</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../auth.js"></script>
+<script src="settings-logic.js"></script>
+</body>
+</html>

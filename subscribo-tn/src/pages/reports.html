@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapports — Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <a href="../../index.html" class="logo-mark">
+      <div class="logo-icon">💪</div>
+      <span>Subscribo <span class="gradient-text">TN</span></span>
+    </a>
+  </div>
+  <p class="nav-section-label">Principal</p>
+  <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+  <a href="members.html" class="nav-item"><span class="nav-icon">👥</span> Membres <span class="nav-badge">247</span></a>
+  <a href="subscriptions.html" class="nav-item"><span class="nav-icon">📋</span> Abonnements</a>
+
+  <a href="reports.html" class="nav-item active"><span class="nav-icon">📈</span> Rapports</a>
+  <p class="nav-section-label" style="margin-top:12px;">Gestion</p>
+  <a href="planning.html" class="nav-item"><span class="nav-icon">🗓️</span> Planning des cours</a>
+  <a href="notifications.html" class="nav-item"><span class="nav-icon">💬</span> Notifications</a>
+  <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Paramètres</a>
+  <a href="#" onclick="logout()" class="nav-item" style="color:var(--clr-red); margin-top:20px;">
+    <span class="nav-icon">🚪</span> Se déconnecter
+  </a>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="avatar" id="user-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);width:38px;height:38px;">??</div>
+      <div class="sidebar-user-info">
+        <div class="name" id="user-name">Propriétaire</div>
+        <div class="role" id="user-gym">Gérant — Établissement</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="dash-layout">
+  <header class="topbar">
+    <div class="topbar-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Rechercher dans les rapports..." aria-label="Rechercher dans les rapports" />
+    </div>
+    <div class="topbar-actions">
+      <div class="icon-btn" onclick="window.location='notifications.html'">🔔<div class="notif-dot"></div></div>
+      <div class="avatar" id="top-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);cursor:pointer;" onclick="window.location='settings.html'">??</div>
+    </div>
+  </header>
+
+  <main class="dash-content">
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <h1>Rapports & Analytique</h1>
+        <p>Vue d'ensemble des performances de votre salle sur les 12 derniers mois.</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <select id="period-select" style="background:var(--clr-surface-2);border:1px solid var(--clr-border);color:var(--clr-text);padding:10px 16px;border-radius:var(--radius-sm);font-size:14px;cursor:pointer;outline:none;">
+          <option>Avril 2026</option>
+          <option>Mars 2026</option>
+          <option>Février 2026</option>
+        </select>
+        <button class="btn btn-primary" id="export-report-btn" onclick="this.textContent='✅ Rapport exporté!'">📥 Exporter PDF</button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="stats-grid" style="margin-bottom:24px;">
+      <div class="stat-card" style="background:linear-gradient(135deg,rgba(109,40,217,0.15),rgba(109,40,217,0.05));border-color:rgba(109,40,217,0.3);">
+        <div class="label">💰 Chiffre d'affaires mensuel</div>
+        <div class="value gradient-text">14 820 TND</div>
+        <div class="delta delta-up">▲ +8.4% vs mars</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">🔄 Taux de renouvellement</div>
+        <div class="value" style="color:var(--clr-accent);">82%</div>
+        <div class="delta delta-up">▲ +5% vs mars</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">📈 Nouveaux membres</div>
+        <div class="value">+12</div>
+        <div class="delta delta-up">▲ Meilleur mois de l'année</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">💎 Revenu par membre (ARPU)</div>
+        <div class="value">60 TND</div>
+        <div class="delta delta-up">▲ +3 TND vs mars</div>
+      </div>
+    </div>
+
+    <!-- Revenue Chart Full -->
+    <div class="card" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">📈 Évolution des revenus sur 12 mois</h3>
+          <p style="font-size:13px;color:var(--clr-muted);">Comparaison 2025–2026 en Dinars Tunisiens</p>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;font-size:13px;">
+          <div style="display:flex;align-items:center;gap:6px;"><div style="width:12px;height:12px;border-radius:3px;background:var(--clr-primary);"></div>2026</div>
+          <div style="display:flex;align-items:center;gap:6px;"><div style="width:12px;height:12px;border-radius:3px;background:rgba(109,40,217,0.3);"></div>2025</div>
+        </div>
+      </div>
+      <!-- 12-month bar chart -->
+      <div style="display:flex;align-items:flex-end;gap:10px;height:160px;">
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">7 200</div><div class="chart-bar-fill" style="height:48%;border-radius:6px 6px 0 0;background:rgba(109,40,217,0.4);"></div><div class="chart-bar-label" style="margin-top:6px;">Mai '25</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">8 100</div><div class="chart-bar-fill" style="height:54%;border-radius:6px 6px 0 0;background:rgba(109,40,217,0.4);"></div><div class="chart-bar-label" style="margin-top:6px;">Jun '25</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">7 800</div><div class="chart-bar-fill" style="height:52%;border-radius:6px 6px 0 0;background:rgba(109,40,217,0.4);"></div><div class="chart-bar-label" style="margin-top:6px;">Jul '25</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">7 500</div><div class="chart-bar-fill" style="height:50%;border-radius:6px 6px 0 0;background:rgba(109,40,217,0.4);"></div><div class="chart-bar-label" style="margin-top:6px;">Aoû '25</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">9 200</div><div class="chart-bar-fill" style="height:62%;border-radius:6px 6px 0 0;background:rgba(109,40,217,0.4);"></div><div class="chart-bar-label" style="margin-top:6px;">Sep '25</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">10 200</div><div class="chart-bar-fill" style="height:69%;border-radius:6px 6px 0 0;"></div><div class="chart-bar-label" style="margin-top:6px;">Nov '25</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">11 450</div><div class="chart-bar-fill" style="height:77%;border-radius:6px 6px 0 0;"></div><div class="chart-bar-label" style="margin-top:6px;">Déc '25</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">12 100</div><div class="chart-bar-fill" style="height:82%;border-radius:6px 6px 0 0;"></div><div class="chart-bar-label" style="margin-top:6px;">Jan '26</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">13 200</div><div class="chart-bar-fill" style="height:89%;border-radius:6px 6px 0 0;"></div><div class="chart-bar-label" style="margin-top:6px;">Fév '26</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-muted);margin-bottom:4px;text-align:center;">13 680</div><div class="chart-bar-fill" style="height:92%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#34d399,#10b981);"></div><div class="chart-bar-label" style="margin-top:6px;">Mar '26</div></div>
+        <div class="chart-bar-col" style="flex:1;"><div style="font-size:10px;color:var(--clr-accent);margin-bottom:4px;text-align:center;font-weight:700;">14 820</div><div class="chart-bar-fill" style="height:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#a78bfa,#6d28d9);box-shadow:0 0 20px rgba(109,40,217,0.4);"></div><div class="chart-bar-label" style="margin-top:6px;color:var(--clr-primary-l);font-weight:700;">Avr '26</div></div>
+      </div>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="grid-3">
+      <!-- Top Members -->
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">🏆 Membres les plus fidèles</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:18px;width:28px;text-align:center;">🥇</div>
+            <div class="avatar" style="background:#6d28d9;">AM</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Amine Mzali</div><div style="font-size:11px;color:var(--clr-muted);">18 mois</div></div>
+            <div style="font-size:13px;font-weight:700;color:var(--clr-accent);">1 440 TND</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:18px;width:28px;text-align:center;">🥈</div>
+            <div class="avatar" style="background:#7c3aed;">NB</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Nour Ben Slama</div><div style="font-size:11px;color:var(--clr-muted);">14 mois</div></div>
+            <div style="font-size:13px;font-weight:700;color:var(--clr-accent);">800 TND</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:18px;width:28px;text-align:center;">🥉</div>
+            <div class="avatar" style="background:#be185d;">AH</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Asma Hamdi</div><div style="font-size:11px;color:var(--clr-muted);">12 mois</div></div>
+            <div style="font-size:13px;font-weight:700;color:var(--clr-accent);">660 TND</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:18px;width:28px;text-align:center;">4️⃣</div>
+            <div class="avatar" style="background:#9333ea;">MK</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Mehdi Kraiem</div><div style="font-size:11px;color:var(--clr-muted);">10 mois</div></div>
+            <div style="font-size:13px;font-weight:700;color:var(--clr-accent);">480 TND</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formule Distribution -->
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">📊 Formules populaires</h3>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;"><span>💎 Mensuel Pro</span><span style="font-weight:700;">130 (52%)</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:52%;background:linear-gradient(90deg,#8b5cf6,#a78bfa);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;"><span>🎯 Pack 10 séances</span><span style="font-weight:700;">75 (30%)</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:30%;background:linear-gradient(90deg,#f59e0b,#fbbf24);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;"><span>📅 Trimestriel</span><span style="font-weight:700;">32 (13%)</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:13%;background:linear-gradient(90deg,#10b981,#34d399);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;"><span>🏅 Annuel</span><span style="font-weight:700;">15 (6%)</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:6%;background:linear-gradient(90deg,#3b82f6,#60a5fa);"></div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="background:rgba(109,40,217,0.08);border-radius:10px;padding:12px;text-align:center;">
+          <div style="font-size:11px;color:var(--clr-muted);">Formule la plus rentable</div>
+          <div style="font-size:16px;font-weight:800;color:#a78bfa;margin-top:4px;">💎 Mensuel Pro</div>
+          <div style="font-size:12px;color:var(--clr-muted);">10 400 TND / mois</div>
+        </div>
+      </div>
+
+      <!-- Recent Insights -->
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">💡 Insights du mois</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.15);border-radius:10px;padding:12px;">
+            <div style="font-size:12px;font-weight:700;color:var(--clr-accent);margin-bottom:4px;">✅ Point fort</div>
+            <div style="font-size:13px;">Le taux de renouvellement global est en hausse de 5 points ce mois-ci par rapport au mois dernier.</div>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.15);border-radius:10px;padding:12px;">
+            <div style="font-size:12px;font-weight:700;color:var(--clr-gold);margin-bottom:4px;">⚠️ À surveiller</div>
+            <div style="font-size:13px;">Le taux de churn du "Pack 10 séances" atteint 25%. Envisagez une offre fidélité pour ce segment.</div>
+          </div>
+          <div style="background:rgba(109,40,217,0.08);border:1px solid rgba(109,40,217,0.15);border-radius:10px;padding:12px;">
+            <div style="font-size:12px;font-weight:700;color:#a78bfa;margin-bottom:4px;">🚀 Opportunité</div>
+            <div style="font-size:13px;">Les membres s'inscrivant le vendredi ont 30% plus de chance de renouveler. Intensifiez les actions ce jour-là.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../auth.js"></script>
+<script src="reports-logic.js"></script>
+</body>
+</html>

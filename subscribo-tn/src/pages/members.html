@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membres — Subscribo TN</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <a href="../../index.html" class="logo-mark">
+      <div class="logo-icon">💪</div>
+      <span>Subscribo <span class="gradient-text">TN</span></span>
+    </a>
+  </div>
+  <p class="nav-section-label">Principal</p>
+  <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+  <a href="members.html" class="nav-item active"><span class="nav-icon">👥</span> Membres <span class="nav-badge">247</span></a>
+  <a href="subscriptions.html" class="nav-item"><span class="nav-icon">📋</span> Abonnements</a>
+
+  <a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Rapports</a>
+  <p class="nav-section-label" style="margin-top:12px;">Gestion</p>
+  <a href="planning.html" class="nav-item"><span class="nav-icon">🗓️</span> Planning des cours</a>
+  <a href="notifications.html" class="nav-item"><span class="nav-icon">💬</span> Notifications</a>
+  <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Paramètres</a>
+  <a href="#" onclick="logout()" class="nav-item" style="color:var(--clr-red); margin-top:20px;">
+    <span class="nav-icon">🚪</span> Se déconnecter
+  </a>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="avatar" id="user-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);width:38px;height:38px;">??</div>
+      <div class="sidebar-user-info">
+        <div class="name" id="user-name">Propriétaire</div>
+        <div class="role" id="user-gym">Gérant — Établissement</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="dash-layout">
+  <header class="topbar">
+    <div class="topbar-search">
+      <span>🔍</span>
+      <input type="text" id="member-search" placeholder="Rechercher un membre..." aria-label="Rechercher un membre" oninput="filterMembers(this.value)" />
+    </div>
+    <div class="topbar-actions">
+      <div class="icon-btn" onclick="window.location='notifications.html'">🔔<div class="notif-dot"></div></div>
+      <div class="icon-btn" onclick="window.location='notifications.html'">💬</div>
+      <div class="avatar" id="top-avatar" style="background:linear-gradient(135deg,#6d28d9,#9333ea);cursor:pointer;" onclick="window.location='settings.html'">??</div>
+    </div>
+  </header>
+
+  <main class="dash-content">
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <h1>Membres</h1>
+        <p>Gérez tous vos membres inscrits et leurs informations.</p>
+      </div>
+      <button class="btn btn-primary" onclick="openModal()" id="add-member-btn">
+        ➕ Nouveau membre
+      </button>
+    </div>
+
+    <!-- Quick Filter Stats -->
+    <div class="stats-grid" style="margin-bottom:24px;">
+      <div class="stat-card" style="cursor:pointer;" onclick="filterByStatus('all')" id="filter-all">
+        <div class="label">👥 Total membres</div>
+        <div class="value">247</div>
+      </div>
+      <div class="stat-card" style="cursor:pointer;" onclick="filterByStatus('active')" id="filter-active">
+        <div class="label">✅ Actifs</div>
+        <div class="value" style="color:var(--clr-accent);">201</div>
+      </div>
+      <div class="stat-card" style="cursor:pointer;" onclick="filterByStatus('expiring')" id="filter-expiring">
+        <div class="label">⚠️ Expirent bientôt</div>
+        <div class="value" style="color:var(--clr-gold);">18</div>
+      </div>
+      <div class="stat-card" style="cursor:pointer;" onclick="filterByStatus('expired')" id="filter-expired">
+        <div class="label">❌ Expirés</div>
+        <div class="value" style="color:var(--clr-red);">28</div>
+      </div>
+    </div>
+
+    <!-- Filters Row -->
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+      <div class="tab-group" style="min-width:auto;">
+        <button class="tab-btn active" onclick="switchView(this,'table')">📋 Tableau</button>
+        <button class="tab-btn" onclick="switchView(this,'grid')">🟦 Grille</button>
+      </div>
+      <select id="formule-filter" onchange="applyFilters()" style="background:var(--clr-surface-2);border:1px solid var(--clr-border);color:var(--clr-text);padding:8px 14px;border-radius:var(--radius-sm);font-size:13px;cursor:pointer;outline:none;">
+        <option value="">Toutes les formules</option>
+        <option value="Mensuel Pro">Mensuel Pro</option>
+        <option value="Pack 10 séances">Pack 10 séances</option>
+        <option value="Trimestriel">Trimestriel</option>
+        <option value="Annuel">Annuel</option>
+      </select>
+      <button class="btn btn-ghost btn-sm">📥 Exporter CSV</button>
+    </div>
+
+    <!-- Members Table -->
+    <div class="card" style="padding:0;overflow:hidden;" id="table-view">
+      <table class="data-table" id="members-table">
+        <thead>
+          <tr>
+            <th style="padding-left:24px;">Membre</th>
+            <th>Formule</th>
+            <th>Date d'inscription</th>
+            <th>Expiration</th>
+            <th>Dernière visite</th>
+            <th>Statut</th>
+            <th style="padding-right:24px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="members-tbody">
+          <!-- Rows injected by JS -->
+        </tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-top:1px solid var(--clr-border);">
+        <span style="font-size:13px;color:var(--clr-muted);" id="table-count">Affichage de 10 sur 247 membres</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm">← Préc.</button>
+          <button class="btn btn-primary btn-sm">Suiv. →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Grid View (hidden) -->
+    <div id="grid-view" style="display:none;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;"></div>
+  </main>
+</div>
+
+<!-- ADD MEMBER MODAL -->
+<div id="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-xl);padding:32px;width:540px;max-width:90vw;max-height:90vh;overflow-y:auto;position:relative;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button onclick="closeModal()" style="position:absolute;top:16px;right:16px;background:var(--clr-surface-2);border:1px solid var(--clr-border);color:var(--clr-text);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;">✕</button>
+    <h2 id="modal-title" style="font-size:20px;font-weight:800;font-family:var(--font-display);margin-bottom:4px;">Nouveau membre</h2>
+    <p style="font-size:13px;color:var(--clr-muted);margin-bottom:24px;">Remplissez les informations du nouveau membre.</p>
+    <form onsubmit="submitMember(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Prénom *</label>
+          <input id="f-prenom" type="text" required placeholder="Amine" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;outline:none;" />
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Nom *</label>
+          <input id="f-nom" type="text" required placeholder="Ben Salem" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;outline:none;" />
+        </div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Téléphone *</label>
+        <input id="f-tel" type="tel" required placeholder="+216 20 000 000" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;outline:none;" />
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Formule d'abonnement *</label>
+        <select id="f-formule" required style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;outline:none;cursor:pointer;">
+          <option value="">-- Choisir une formule --</option>
+          <option>Mensuel Pro (80 TND)</option>
+          <option>Pack 10 séances (120 TND)</option>
+          <option>Trimestriel (220 TND)</option>
+          <option>Annuel (800 TND)</option>
+        </select>
+      </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Date de début</label>
+          <input id="f-date" type="date" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;outline:none;" value="2026-04-09" />
+        </div>
+      <div style="margin-bottom:24px;">
+        <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Notes</label>
+        <textarea id="f-notes" rows="2" placeholder="Objectifs, préférences, allergies..." style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;outline:none;resize:vertical;"></textarea>
+      </div>
+      <div style="display:flex;gap:12px;">
+        <button type="button" onclick="closeModal()" class="btn btn-ghost" style="flex:1;justify-content:center;">Annuler</button>
+        <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;" id="submit-btn">✅ Créer le membre</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../auth.js"></script>
+<script src="members-logic.js"></script>
+</body>
+</html>

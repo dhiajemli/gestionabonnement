@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — Subscribo TN</title>
+  <link rel="stylesheet" href="src/style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .auth-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .auth-card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-xl);
+      padding: 48px 40px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent));
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .auth-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: var(--clr-text);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--clr-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--clr-text);
+      font-size: 15px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--clr-primary);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.15);
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 14px;
+      color: var(--clr-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--clr-border);
+    }
+
+    .auth-link {
+      color: #a78bfa;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .auth-link:hover {
+      color: var(--clr-text);
+      text-decoration: underline;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: -60px;
+      left: 0;
+      font-size: 14px;
+      color: var(--clr-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover {
+      color: var(--clr-text);
+      transform: translateX(-4px);
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero-grid"></div>
+<div class="glow-orb glow-orb-1" style="width: 600px; height: 600px; top: -200px; left: -200px; background: rgba(109, 40, 217, 0.2);"></div>
+<div class="glow-orb glow-orb-2" style="width: 500px; height: 500px; bottom: -150px; right: -150px; background: rgba(16, 185, 129, 0.15);"></div>
+
+<div class="auth-wrapper animate-fade-in">
+  <a href="index.html" class="back-btn">
+    ← Retour au site
+  </a>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <a href="index.html" class="auth-logo">
+        <div class="logo-icon" style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--clr-primary),#9333ea);display:flex;align-items:center;justify-content:center;font-size:20px;">💪</div>
+        <span>Subscribo <span class="gradient-text">TN</span></span>
+      </a>
+      <h1 style="font-size: 24px; font-weight: 800; font-family: var(--font-display); margin-bottom: 8px;">Bon retour !</h1>
+      <p style="color: var(--clr-muted); font-size: 15px;">Connectez-vous pour gérer votre salle de sport.</p>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">Email professionnel</label>
+        <input type="email" id="email" class="form-control" placeholder="nom@etablissement.tn" required />
+      </div>
+      <div class="form-group">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <label for="password" style="margin-bottom: 0;">Mot de passe</label>
+          <a href="#" class="auth-link" style="font-size: 12px;">Oublié ?</a>
+        </div>
+        <input type="password" id="password" class="form-control" placeholder="••••••••" required />
+      </div>
+
+      <div id="error-message" style="color:var(--clr-red); font-size:13px; margin-bottom:20px; padding: 12px; border-radius: var(--radius-sm); background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); display:none;"></div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 14px; border-radius: var(--radius-md);" id="login-btn">
+        Se connecter
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Vous n'avez pas de compte ? <a href="signup.html" class="auth-link">Créer un compte</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('login-btn');
+  const errorDiv = document.getElementById('error-message');
+  
+  const data = {
+    email: document.getElementById('email').value,
+    password: document.getElementById('password').value
+  };
+
+  btn.textContent = 'Connexion...';
+  btn.disabled = true;
+  errorDiv.style.display = 'none';
+
+  try {
+    const response = await fetch('http://localhost:3000/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem('owner', JSON.stringify(result));
+      window.location.href = 'src/pages/dashboard.html';
+    } else {
+      errorDiv.textContent = result.error || 'Email ou mot de passe incorrect';
+      errorDiv.style.display = 'block';
+      btn.textContent = 'Se connecter';
+      btn.disabled = false;
+    }
+  } catch (err) {
+    errorDiv.textContent = 'Impossible de contacter le serveur';
+    errorDiv.style.display = 'block';
+    btn.textContent = 'Se connecter';
+    btn.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
+
