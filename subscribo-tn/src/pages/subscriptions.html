@@ -173,4 +173,16 @@
         <label style="font-size:12px;font-weight:600;color:var(--clr-muted);display:block;margin-bottom:6px;">Date de début</label>
         <input type="date" id="sub-start-date" style="width:100%;background:var(--clr-surface-2);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--clr-text);font-size:14px;" required />
       </div>
-      <div id="sub-error" style="color:var(--clr-red);font-size:13px;margin-bottom:16px;display:none;"
+      <div id="sub-error" style="color:var(--clr-red);font-size:13px;margin-bottom:16px;display:none;"></div>
+      <div style="display:flex;gap:12px;">
+        <button type="button" onclick="closeModal()" class="btn btn-ghost" style="flex:1;justify-content:center;">Annuler</button>
+        <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;" id="submit-btn-sub">✅ Créer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../auth.js"></script>
+<script src="subscriptions-logic.js"></script>
+</body>
+</html>
